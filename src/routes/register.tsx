@@ -901,7 +901,15 @@ export function RegisterPage() {
                         <span className="text-xs text-slate-600">
                           I agree to SFM Travels{" "}
                           <span className="font-bold text-slate-900">Terms of Service</span> and acknowledge the{" "}
-                          <span className="font-bold text-slate-900">Privacy Policy</span>. No spam guaranteed.
+                          <a
+                            href="/privacy-policy"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="font-bold text-amber-600 hover:underline"
+                          >
+                            Privacy Policy
+                          </a>
+                          . No spam guaranteed.
                         </span>
                       </label>
 

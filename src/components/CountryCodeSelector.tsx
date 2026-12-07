@@ -65,6 +65,7 @@ interface CountryCodeSelectorProps {
   onSelectCountry: (country: CountryOption) => void;
   disabled?: boolean;
   className?: string;
+  dark?: boolean;
 }
 
 export function CountryCodeSelector({
@@ -72,6 +73,7 @@ export function CountryCodeSelector({
   onSelectCountry,
   disabled = false,
   className = "",
+  dark = false,
 }: CountryCodeSelectorProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -134,26 +136,34 @@ export function CountryCodeSelector({
         aria-label="Select country code"
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        className="flex items-center gap-1.5 px-3 py-3 bg-slate-50 hover:bg-slate-100/90 active:bg-slate-200 border-r border-slate-200 text-xs font-black text-slate-800 transition-colors select-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 h-full border-t-0 border-b-0 border-l-0"
+        className={`flex items-center gap-1.5 px-3 py-3 text-xs font-black transition-colors select-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 h-full border-t-0 border-b-0 border-l-0 ${
+          dark
+            ? "bg-[#182126] hover:bg-[#202c32] active:bg-[#26343b] border-r border-slate-700/80 text-white"
+            : "bg-slate-50 hover:bg-slate-100/90 active:bg-slate-200 border-r border-slate-200 text-slate-800"
+        }`}
       >
         <span className="text-base leading-none select-none" role="img" aria-label={selectedCountry.name}>
           {selectedCountry.flag}
         </span>
-        <span className="font-mono text-xs font-bold text-slate-900 tracking-tight">
+        <span className={`font-mono text-xs font-bold tracking-tight ${dark ? "text-white" : "text-slate-900"}`}>
           {selectedCountry.dialCode}
         </span>
         <ChevronDown
           className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
-            isOpen ? "rotate-180 text-amber-600" : ""
+            isOpen ? "rotate-180 text-amber-500" : ""
           }`}
         />
       </button>
 
       {/* Floating Dropdown Menu */}
       {isOpen && (
-        <div className="absolute top-full left-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 z-50 overflow-hidden font-outfit animate-scale-in">
+        <div
+          className={`absolute top-full left-0 mt-2 w-72 sm:w-80 rounded-2xl shadow-2xl border z-50 overflow-hidden font-outfit animate-scale-in ${
+            dark ? "bg-[#192329] border-slate-700/80 text-white" : "bg-white border-slate-200 text-slate-900"
+          }`}
+        >
           {/* Header & Search */}
-          <div className="p-2.5 bg-slate-50/80 border-b border-slate-200">
+          <div className={`p-2.5 border-b ${dark ? "bg-[#151d22] border-slate-700/80" : "bg-slate-50/80 border-slate-200"}`}>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
                 <Search className="w-3.5 h-3.5" />
@@ -164,15 +174,19 @@ export function CountryCodeSelector({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search country or code (e.g. UAE, +971)"
-                className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/20"
+                className={`w-full pl-8 pr-3 py-1.5 rounded-xl text-xs font-medium placeholder:text-slate-400 focus:outline-none focus:ring-1 ${
+                  dark
+                    ? "bg-[#212c33] border border-slate-700 text-white focus:border-[#ff7070] focus:ring-[#ff7070]/30"
+                    : "bg-white border border-slate-200 text-slate-900 focus:border-amber-500 focus:ring-amber-500/20"
+                }`}
               />
             </div>
           </div>
 
           {/* List of Countries */}
-          <div className="max-h-60 overflow-y-auto divide-y divide-slate-100 py-1" role="listbox">
+          <div className={`max-h-60 overflow-y-auto divide-y py-1 ${dark ? "divide-slate-800" : "divide-slate-100"}`} role="listbox">
             {filteredCountries.length === 0 ? (
-              <div className="p-4 text-center text-xs text-slate-500 font-medium">
+              <div className="p-4 text-center text-xs text-slate-400 font-medium">
                 No matching country found
               </div>
             ) : (
@@ -190,14 +204,18 @@ export function CountryCodeSelector({
                     aria-selected={isSelected}
                     className={`w-full px-3.5 py-2.5 flex items-center justify-between text-left transition-colors cursor-pointer border-none ${
                       isSelected
-                        ? "bg-amber-50/80 text-amber-950 font-bold"
+                        ? dark
+                          ? "bg-[#27353f] text-[#ff7070] font-bold"
+                          : "bg-amber-50/80 text-amber-950 font-bold"
+                        : dark
+                        ? "bg-transparent hover:bg-[#202b31] text-slate-200 font-medium"
                         : "bg-white hover:bg-slate-50 text-slate-700 font-medium"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span className="text-lg leading-none shrink-0">{c.flag}</span>
                       <div className="truncate">
-                        <span className="text-xs block text-slate-900 truncate">
+                        <span className={`text-xs block truncate ${dark ? (isSelected ? "text-[#ff7070]" : "text-white") : "text-slate-900"}`}>
                           {c.name}
                         </span>
                         {c.formatHint && (
@@ -209,7 +227,15 @@ export function CountryCodeSelector({
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0 ml-2">
-                      <span className="font-mono text-xs font-bold text-amber-700 bg-amber-100/70 px-2 py-0.5 rounded-md">
+                      <span
+                        className={`font-mono text-xs font-bold px-2 py-0.5 rounded-md ${
+                          dark
+                            ? isSelected
+                              ? "text-white bg-[#ff7070]/30"
+                              : "text-teal-300 bg-teal-500/10"
+                            : "text-amber-700 bg-amber-100/70"
+                        }`}
+                      >
                         {c.dialCode}
                       </span>
                       {isSelected && <Check className="w-3.5 h-3.5 text-amber-600" />}

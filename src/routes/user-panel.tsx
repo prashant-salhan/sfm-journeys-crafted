@@ -364,123 +364,6 @@ export function UserPanelPage() {
           </div>
 
           
-          {/* ========================================================= */}
-          {/* EXCLUSIVE DIWALI MEMBER VOUCHER SECTION (₹5,000 OFF)       */}
-          {/* ========================================================= */}
-          <div className="relative rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-amber-900/20 border-2 border-amber-400/60 shadow-xl overflow-hidden">
-            <div className="absolute -top-12 -right-12 w-48 h-48 bg-amber-400/20 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-orange-500/15 rounded-full blur-2xl pointer-events-none" />
-
-            <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-              <div className="space-y-2 max-w-xl">
-                <div className="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-500/40 text-amber-900 font-black text-[11px] uppercase tracking-wider px-3 py-1 rounded-full shadow-inner">
-                  <span className="text-sm">🪔</span>
-                  <span>Diwali 2026 Exclusive Member Benefit</span>
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-black text-slate-900 font-display">
-                  ₹5,000 Diwali Holiday Voucher
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-outfit">
-                  As an SFM registered member, enjoy a flat <strong className="text-amber-800">₹5,000 discount</strong> on any domestic, international, or luxury cruise tour package. Valid for a single redemption per member.
-                </p>
-                {voucher?.expiresAt && (
-                  <p className="text-[11px] text-amber-900/80 font-medium">
-                    Valid till: <strong>November 30, 2026</strong> • Applicable on quotes submitted online.
-                  </p>
-                )}
-              </div>
-
-              {/* Action / Voucher Ticket Section */}
-              <div className="w-full md:w-auto shrink-0">
-                {voucher?.isRedeemed ? (
-                  <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 space-y-1">
-                    <div className="flex items-center gap-2 font-black text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                      <span>₹5,000 Voucher Redeemed!</span>
-                    </div>
-                    <p className="text-xs text-emerald-800 font-medium">
-                      Applied on: <strong>{voucher.redeemedOnPackage || "Holiday Package"}</strong>
-                    </p>
-                    <p className="text-[10px] font-mono text-emerald-700">
-                      Code: {voucher.code} (Single-use completed)
-                    </p>
-                  </div>
-                ) : voucher?.code ? (
-                  <div className="p-4 rounded-2xl bg-slate-950 border-2 border-dashed border-amber-400 text-white shadow-lg space-y-3 min-w-[280px]">
-                    <div className="flex items-center justify-between gap-4">
-                      <div>
-                        <span className="text-[10px] uppercase font-bold text-amber-400 block tracking-wider">
-                          Your Unique Voucher Code
-                        </span>
-                        <span className="font-mono font-black text-lg sm:text-xl tracking-wider text-white select-all">
-                          {voucher.code}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handleCopyVoucher(voucher.code)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
-                          copiedVoucher
-                            ? "bg-emerald-500 text-slate-950"
-                            : "bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm"
-                        }`}
-                      >
-                        {copiedVoucher ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 stroke-[3]" />
-                            <span>Copied!</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3.5 h-3.5" />
-                            <span>Copy</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        handleCopyVoucher(voucher.code);
-                        navigateTo("/#enquiry");
-                      }}
-                      className="w-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-md shadow-amber-500/25 cursor-pointer active:scale-98"
-                    >
-                      <Tag className="w-3.5 h-3.5" />
-                      <span>Book Package & Apply Code (-₹5,000) →</span>
-                    </button>
-                  </div>
-                ) : (
-                  <div className="space-y-2">
-                    {voucherClaimError && (
-                      <p className="text-xs text-rose-600 font-bold bg-rose-50 p-2 rounded-xl border border-rose-200">
-                        {voucherClaimError}
-                      </p>
-                    )}
-                    {voucherClaimMsg && (
-                      <p className="text-xs text-emerald-700 font-bold bg-emerald-50 p-2 rounded-xl border border-emerald-200">
-                        {voucherClaimMsg}
-                      </p>
-                    )}
-                    <button
-                      type="button"
-                      onClick={handleClaimVoucher}
-                      disabled={claimingVoucher || loadingVoucher}
-                      className="w-full md:w-auto bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-xs sm:text-sm py-3 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/30 cursor-pointer active:scale-98 disabled:opacity-50"
-                    >
-                      <Gift className="w-4 h-4 text-slate-950" />
-                      <span>
-                        {claimingVoucher ? "Generating Your Unique Code..." : "🎁 Claim My ₹5,000 Diwali Voucher"}
-                      </span>
-                      <ArrowRight className="w-4 h-4 stroke-[3]" />
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
           {/* Tab Navigation */}
           <div className="flex items-center gap-2 border-b border-slate-200 pb-2 overflow-x-auto font-outfit">
             <button
@@ -624,8 +507,7 @@ export function UserPanelPage() {
                         {enq.voucherCode && (
                           <div className="bg-amber-50 border border-amber-200/90 px-3 py-1.5 rounded-xl flex items-center justify-between text-xs text-amber-900 font-bold">
                             <span className="flex items-center gap-1.5">
-                              <span>🪔</span>
-                              <span>Diwali Member Discount:</span>
+                              <span>Member Discount:</span>
                             </span>
                             <span className="text-emerald-700 font-black">
                               -₹{enq.discountAmount || 5000} ({enq.voucherCode})

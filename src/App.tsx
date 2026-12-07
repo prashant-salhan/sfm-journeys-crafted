@@ -39,6 +39,7 @@ import { MalaysiaItineraryPage } from "@/routes/malaysia-itinerary";
 import { SingaporeCruiseItineraryPage } from "@/routes/singapore-cruise-itinerary";
 import { AboutPage } from "@/routes/about";
 import { ContactUsPage } from "@/routes/contact-us";
+import { PrivacyPolicyPage } from "@/routes/privacy-policy";
 import { ThankYouPage } from "@/routes/thank-you";
 import { AdminEnquiriesPage } from "@/routes/admin-enquiries";
 import { RegisterPage } from "@/routes/register";
@@ -1254,6 +1255,9 @@ export default function App() {
     }
     if (pathname.includes("/contact-us") || pathname === "/contact") {
       return <ContactUsPage />;
+    }
+    if (pathname.includes("/privacy-policy") || pathname.includes("/privacy")) {
+      return <PrivacyPolicyPage />;
     }
     if (isAdmin) {
       return <AdminEnquiriesPage />;

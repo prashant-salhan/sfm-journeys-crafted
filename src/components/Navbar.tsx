@@ -787,14 +787,6 @@ export const Navbar = memo(function Navbar({
               About Us
             </a>
             <a
-              href="#visit-office"
-              onClick={(e) => handleNavClick(e, "visit-office")}
-              style={{ color: "#0f172a", textDecoration: "none" }}
-              className="nav-link-item hover:scale-105 transition-all drop-shadow-sm font-black text-[11px] xl:text-[12px] 2xl:text-[13px] whitespace-nowrap"
-            >
-              Our Office
-            </a>
-            <a
               href="/contact-us"
               onClick={(e) => {
                 e.preventDefault();
@@ -1070,17 +1062,6 @@ export const Navbar = memo(function Navbar({
               className="block font-extrabold text-sm nav-link-item"
             >
               About Us
-            </a>
-            <a
-              href="#visit-office"
-              onClick={(e) => {
-                setMobileMenuOpen(false);
-                handleNavClick(e, "visit-office");
-              }}
-              style={{ color: "#0f172a", textDecoration: "none" }}
-              className="block font-extrabold text-sm nav-link-item"
-            >
-              Our Office
             </a>
             <a
               href="/contact-us"

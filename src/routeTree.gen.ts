@@ -18,6 +18,7 @@ import { Route as EuropeItineraryRouteImport } from './routes/europe-itinerary'
 import { Route as JapanItineraryRouteImport } from './routes/japan-itinerary'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MalaysiaItineraryRouteImport } from './routes/malaysia-itinerary'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as SingaporeCruiseItineraryRouteImport } from './routes/singapore-cruise-itinerary'
 import { Route as SingaporeItineraryRouteImport } from './routes/singapore-itinerary'
@@ -71,6 +72,11 @@ const MalaysiaItineraryRoute = MalaysiaItineraryRouteImport.update({
   path: '/malaysia-itinerary',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/japan-itinerary': typeof JapanItineraryRoute
   '/login': typeof LoginRoute
   '/malaysia-itinerary': typeof MalaysiaItineraryRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/register': typeof RegisterRoute
   '/singapore-cruise-itinerary': typeof SingaporeCruiseItineraryRoute
   '/singapore-itinerary': typeof SingaporeItineraryRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/japan-itinerary': typeof JapanItineraryRoute
   '/login': typeof LoginRoute
   '/malaysia-itinerary': typeof MalaysiaItineraryRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/register': typeof RegisterRoute
   '/singapore-cruise-itinerary': typeof SingaporeCruiseItineraryRoute
   '/singapore-itinerary': typeof SingaporeItineraryRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   '/japan-itinerary': typeof JapanItineraryRoute
   '/login': typeof LoginRoute
   '/malaysia-itinerary': typeof MalaysiaItineraryRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/register': typeof RegisterRoute
   '/singapore-cruise-itinerary': typeof SingaporeCruiseItineraryRoute
   '/singapore-itinerary': typeof SingaporeItineraryRoute
@@ -175,6 +184,7 @@ export interface FileRouteTypes {
     | '/japan-itinerary'
     | '/login'
     | '/malaysia-itinerary'
+    | '/privacy-policy'
     | '/register'
     | '/singapore-cruise-itinerary'
     | '/singapore-itinerary'
@@ -193,6 +203,7 @@ export interface FileRouteTypes {
     | '/japan-itinerary'
     | '/login'
     | '/malaysia-itinerary'
+    | '/privacy-policy'
     | '/register'
     | '/singapore-cruise-itinerary'
     | '/singapore-itinerary'
@@ -211,6 +222,7 @@ export interface FileRouteTypes {
     | '/japan-itinerary'
     | '/login'
     | '/malaysia-itinerary'
+    | '/privacy-policy'
     | '/register'
     | '/singapore-cruise-itinerary'
     | '/singapore-itinerary'
@@ -230,6 +242,7 @@ export interface RootRouteChildren {
   JapanItineraryRoute: typeof JapanItineraryRoute
   LoginRoute: typeof LoginRoute
   MalaysiaItineraryRoute: typeof MalaysiaItineraryRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RegisterRoute: typeof RegisterRoute
   SingaporeCruiseItineraryRoute: typeof SingaporeCruiseItineraryRoute
   SingaporeItineraryRoute: typeof SingaporeItineraryRoute
@@ -304,6 +317,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MalaysiaItineraryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register': {
       id: '/register'
       path: '/register'
@@ -366,6 +386,7 @@ const rootRouteChildren: RootRouteChildren = {
   JapanItineraryRoute: JapanItineraryRoute,
   LoginRoute: LoginRoute,
   MalaysiaItineraryRoute: MalaysiaItineraryRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   RegisterRoute: RegisterRoute,
   SingaporeCruiseItineraryRoute: SingaporeCruiseItineraryRoute,
   SingaporeItineraryRoute: SingaporeItineraryRoute,

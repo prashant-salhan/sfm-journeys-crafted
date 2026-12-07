@@ -994,7 +994,19 @@ export const FooterSection = memo(function FooterSection() {
             Contact Us
           </a>
           <span>•</span>
-          <a href="#enquiry" style={{ textDecoration: "none" }} className="no-underline text-slate-400 hover:text-amber-400 transition-colors">Privacy Policy</a>
+          <a
+            href="/privacy-policy"
+            onClick={(e) => {
+              e.preventDefault();
+              window.history.pushState(null, "", "/privacy-policy");
+              window.dispatchEvent(new PopStateEvent("popstate"));
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            style={{ textDecoration: "none" }}
+            className="no-underline text-slate-400 hover:text-amber-400 transition-colors"
+          >
+            Privacy Policy
+          </a>
           <span>•</span>
           <a href="#enquiry" style={{ textDecoration: "none" }} className="no-underline text-slate-400 hover:text-amber-400 transition-colors">Terms of Service</a>
           <span>•</span>

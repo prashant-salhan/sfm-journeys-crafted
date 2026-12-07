@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, type FormEvent, type ClipboardEvent, type 
 import { useAuth } from "@/context/AuthContext";
 import { CountryCodeSelector, DEFAULT_COUNTRY, type CountryOption } from "@/components/CountryCodeSelector";
 import sfmLogo from "@/assets/sfm-logo.png";
+import sfmKashmir from "@/assets/sfm-kashmir.jpg";
 import {
   X,
   Phone,
@@ -14,6 +15,9 @@ import {
   ChevronDown,
   Eye,
   EyeOff,
+  MessageCircle,
+  User,
+  ShieldCheck,
 } from "lucide-react";
 
 export function AuthModal() {
@@ -276,70 +280,43 @@ export function AuthModal() {
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-md animate-fade-in font-outfit"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md animate-fade-in font-outfit"
       onClick={(e) => {
         if (e.target === e.currentTarget) closeAuthModal();
       }}
     >
-      <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200/90 flex flex-col md:flex-row max-h-[92vh]">
+      <div className="relative w-full max-w-4xl bg-[#182126] rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] overflow-hidden border border-slate-700/60 flex flex-col md:flex-row max-h-[92vh]">
         {/* Close Button */}
         <button
           type="button"
           onClick={closeAuthModal}
-          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-all cursor-pointer shadow-xs border-none"
+          className="absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-slate-300 hover:text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-md border border-white/10 shadow-lg border-none"
           aria-label="Close dialog"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {/* ------------------------------------------------------------- */}
-        {/* LEFT COLUMN: Modern Black Glassmorphism Brand Showcase        */}
-        {/* ------------------------------------------------------------- */}
-        <div className="w-full md:w-[45%] bg-gradient-to-br from-slate-950 via-black to-slate-900 p-6 sm:p-8 flex items-center justify-center relative overflow-hidden shrink-0 border-b md:border-b-0 md:border-r border-white/10 min-h-[260px] md:min-h-full">
-          {/* Glassmorphic Ambient Refraction & Glow Lights */}
-          <div className="absolute -top-16 -left-16 w-64 h-64 bg-amber-500/25 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-16 -right-16 w-64 h-64 bg-sky-500/25 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(255,255,255,0.01)_100%)] pointer-events-none" />
-
-          {/* Frosted Glassmorphism Card Frame */}
-          <div className="relative z-10 w-full flex items-center justify-center">
-            <div className="relative group w-full max-w-[320px] p-5 sm:p-7 rounded-3xl bg-white/[0.05] backdrop-blur-2xl border border-white/[0.12] shadow-[0_16px_40px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)] hover:border-white/25 transition-all duration-500">
-              {/* Subtle Top Glass Shine */}
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
-              
-              {/* Ambient Glow behind the Logo */}
-              <div className="absolute -inset-2 bg-gradient-to-tr from-amber-500/20 via-transparent to-sky-500/20 rounded-3xl blur-xl opacity-70 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
-
-              <img
-                src={sfmLogo}
-                alt="SFM Travels Logo"
-                className="w-full h-auto max-h-[420px] object-contain select-none drop-shadow-[0_20px_35px_rgba(0,0,0,0.7)] transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* ------------------------------------------------------------- */}
-        {/* RIGHT COLUMN: Interactive Form */}
-        {/* ------------------------------------------------------------- */}
-        <div className="w-full md:w-[55%] p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+        {/* ============================================================= */}
+        {/* LEFT COLUMN: Member Login Form (Pinterest Charcoal Aesthetic) */}
+        {/* ============================================================= */}
+        <div className="w-full md:w-[50%] bg-[#1a2226] p-6 sm:p-9 flex flex-col justify-between overflow-y-auto">
           <div>
-            {/* Modal Right Header */}
-            <div className="mb-4">
-              <h3 className="text-xl font-black text-slate-900 tracking-tight">Login or Create Account</h3>
-              <p className="text-xs text-slate-500 mt-0.5">Register with your mobile phone or Google Mail via OTP</p>
+            {/* Header */}
+            <div className="mb-5">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#ff7070] tracking-tight">Member Login</h2>
+              <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">Please fill in your basic info</p>
             </div>
 
             {/* Error & Feedback Messages */}
             {errorMsg && (
-              <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-2 animate-shake">
-                <span className="w-2 h-2 rounded-full bg-rose-600 shrink-0" />
+              <div className="mb-4 p-3 rounded-full bg-rose-950/70 border border-rose-500/40 text-rose-200 text-xs font-semibold flex items-center gap-2 animate-shake">
+                <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0 ml-1" />
                 <span>{errorMsg}</span>
               </div>
             )}
             {successMsg && !errorMsg && (
-              <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-2 animate-fade-in">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="mb-4 p-3 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center gap-2 animate-fade-in">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 ml-1" />
                 <span>{successMsg}</span>
               </div>
             )}
@@ -350,21 +327,21 @@ export function AuthModal() {
             {step === "input" && (
               <form onSubmit={handleSendOtp} className="space-y-4">
                 {/* Method Selector: Mobile Phone vs Google Mail / Email */}
-                <div className="flex items-center bg-slate-100 p-1 rounded-xl mb-4 border border-slate-200">
+                <div className="flex items-center bg-[#13191c] p-1 rounded-full mb-4 border border-slate-700/60">
                   <button
                     type="button"
                     onClick={() => {
                       setAuthMode("phone");
                       setErrorMsg("");
                     }}
-                    className={`flex-1 py-2 px-3 rounded-lg text-xs font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer border-none ${
+                    className={`flex-1 py-2 px-3 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border-none ${
                       authMode === "phone"
-                        ? "bg-white text-slate-950 shadow-sm shadow-slate-300"
-                        : "bg-transparent text-slate-600 hover:text-slate-900"
+                        ? "bg-[#253036] text-[#ff7070] shadow-sm"
+                        : "bg-transparent text-slate-400 hover:text-white"
                     }`}
                   >
-                    <Phone className="w-3.5 h-3.5 text-amber-600" />
-                    <span>Mobile (SMS OTP)</span>
+                    <Phone className="w-3.5 h-3.5 text-[#ff7070]" />
+                    <span>Mobile SMS</span>
                   </button>
                   <button
                     type="button"
@@ -372,37 +349,35 @@ export function AuthModal() {
                       setAuthMode("email");
                       setErrorMsg("");
                     }}
-                    className={`flex-1 py-2 px-3 rounded-lg text-xs font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer border-none ${
+                    className={`flex-1 py-2 px-3 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border-none ${
                       authMode === "email"
-                        ? "bg-white text-slate-950 shadow-sm shadow-slate-300"
-                        : "bg-transparent text-slate-600 hover:text-slate-900"
+                        ? "bg-[#253036] text-[#ff7070] shadow-sm"
+                        : "bg-transparent text-slate-400 hover:text-white"
                     }`}
                   >
-                    <Mail className="w-3.5 h-3.5 text-blue-600" />
-                    <span>Google Mail (Email OTP)</span>
+                    <Mail className="w-3.5 h-3.5 text-teal-300" />
+                    <span>Google Mail</span>
                   </button>
                 </div>
 
                 {authMode === "phone" ? (
                   /* Mobile Phone Input with Country Code Selector */
                   <div>
-                    <label className="block text-xs font-black text-slate-700 tracking-wide uppercase mb-1">
-                      Enter Mobile Number
-                    </label>
-                    <div className="flex items-center border-2 border-slate-200 focus-within:border-amber-500 rounded-xl transition-all bg-white shadow-2xs relative">
+                    <div className="flex items-center rounded-full bg-[#1e272c] border border-slate-700/80 focus-within:border-[#ff7070] focus-within:ring-2 focus-within:ring-[#ff7070]/20 overflow-hidden transition-all shadow-inner">
                       <CountryCodeSelector
                         selectedCountry={selectedCountry}
                         onSelectCountry={(c) => {
                           setSelectedCountry(c);
                           setErrorMsg("");
                         }}
+                        dark={true}
                       />
                       <input
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 15))}
-                        placeholder={selectedCountry.formatHint ? `Enter mobile number (${selectedCountry.formatHint})` : "Enter mobile number"}
-                        className="w-full px-3.5 py-3 text-sm font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none rounded-r-xl"
+                        placeholder={selectedCountry.formatHint ? `Enter mobile (${selectedCountry.formatHint})` : "Enter mobile number"}
+                        className="w-full px-4 py-3 text-sm font-bold text-white placeholder:text-slate-500 bg-transparent focus:outline-none"
                         maxLength={15}
                         autoFocus
                       />
@@ -411,98 +386,55 @@ export function AuthModal() {
                 ) : (
                   /* Email / Gmail Input */
                   <div>
-                    <label className="block text-xs font-black text-slate-700 tracking-wide uppercase mb-1">
-                      Enter Google Mail / Email Address
-                    </label>
-                    <div className="flex items-center border-2 border-slate-200 focus-within:border-blue-600 rounded-xl overflow-hidden transition-all bg-white shadow-2xs">
-                      <div className="px-3.5 py-3 bg-slate-50 border-r border-slate-200 text-slate-500">
-                        <Mail className="w-4 h-4 text-blue-600" />
-                      </div>
+                    <div className="flex items-center rounded-full bg-[#1e272c] border border-slate-700/80 focus-within:border-[#ff7070] focus-within:ring-2 focus-within:ring-[#ff7070]/20 overflow-hidden px-4 py-3 transition-all shadow-inner">
+                      <Mail className="w-4 h-4 text-slate-400 mr-2.5 shrink-0" />
                       <input
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="e.g. yourname@gmail.com"
-                        className="w-full px-3.5 py-3 text-sm font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                        placeholder="e.g. marj.navasca@gmail.com"
+                        className="w-full text-sm font-bold text-white placeholder:text-slate-500 bg-transparent focus:outline-none"
                         autoFocus
                       />
                     </div>
                   </div>
                 )}
 
-                {/* Big Primary CONTINUE Button (Golden Background, Black Text) */}
+                {/* Iconic Pinterest Gradient Pill Button (Coral to Seafoam Teal) */}
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full mt-2 py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-600 hover:to-amber-700 disabled:opacity-60 disabled:cursor-not-allowed text-slate-950 font-black text-sm tracking-wide uppercase transition-all shadow-lg shadow-amber-500/25 cursor-pointer flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] border-none"
+                  className="w-full mt-3 py-3.5 px-6 rounded-full bg-gradient-to-r from-[#ff6b6b] via-[#ff8477] to-[#5eead4] hover:opacity-95 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 text-white font-black text-sm tracking-widest uppercase transition-all shadow-lg shadow-[#ff6b6b]/25 cursor-pointer flex items-center justify-center gap-2 border-none"
                 >
                   {loading ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
-                      <span className="text-slate-950 font-black">Sending OTP...</span>
+                      <Loader2 className="w-4 h-4 animate-spin text-white" />
+                      <span className="text-white font-black">Sending OTP...</span>
                     </>
                   ) : (
-                    <span className="text-slate-950 font-black">GET OTP & CONTINUE</span>
+                    <span className="text-white font-black">LOGIN</span>
                   )}
                 </button>
 
-                {/* Divider: Or Login/Signup With */}
-                <div className="relative my-5 text-center">
-                  <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-slate-200" />
-                  </div>
-                  <span className="relative bg-white px-3 text-xs font-bold text-slate-500 uppercase tracking-wider">
-                    Or Login / Register With
-                  </span>
-                </div>
-
-                {/* Social Login / Switch Actions (Google & Email) */}
-                <div className="flex items-center justify-center gap-4">
+                {/* Footer Sub-actions */}
+                <div className="flex items-center justify-between pt-2 px-1 text-xs">
+                  <span className="text-slate-500">Fast & Secure OTP</span>
                   <button
                     type="button"
                     onClick={() => {
-                      setAuthMode("email");
-                      setErrorMsg("");
+                      closeAuthModal();
+                      window.history.pushState({}, "", "/login");
+                      window.dispatchEvent(new PopStateEvent("popstate"));
                     }}
-                    title="Sign in with Google Mail"
-                    className="w-12 h-12 rounded-full border border-slate-200 hover:border-slate-300 hover:bg-slate-50 flex items-center justify-center transition-all shadow-xs cursor-pointer hover:scale-105 active:scale-95 bg-white"
+                    className="text-slate-400 hover:text-slate-200 italic transition-colors bg-transparent border-none cursor-pointer"
                   >
-                    <svg className="w-5 h-5" viewBox="0 0 24 24">
-                      <path
-                        fill="#4285F4"
-                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-                      />
-                    </svg>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAuthMode(authMode === "phone" ? "email" : "phone");
-                      setErrorMsg("");
-                    }}
-                    title={authMode === "phone" ? "Sign in with Email" : "Sign in with Phone"}
-                    className="w-12 h-12 rounded-full border border-slate-200 hover:border-slate-300 hover:bg-slate-50 flex items-center justify-center transition-all shadow-xs cursor-pointer hover:scale-105 active:scale-95 bg-white text-slate-700"
-                  >
-                    {authMode === "phone" ? <Mail className="w-5 h-5 text-slate-700" /> : <Phone className="w-5 h-5 text-blue-600" />}
+                    Forget Password?
                   </button>
                 </div>
 
                 {/* Direct Login Button for already registered users */}
-                <div className="pt-3 border-t border-slate-100 text-center">
-                  <p className="text-xs text-slate-600 font-medium">
+                <div className="pt-4 mt-2 border-t border-slate-800 text-center">
+                  <p className="text-xs text-slate-400 font-medium">
                     Already registered?{" "}
                     <button
                       type="button"
@@ -511,7 +443,7 @@ export function AuthModal() {
                         window.history.pushState({}, "", "/login");
                         window.dispatchEvent(new PopStateEvent("popstate"));
                       }}
-                      className="text-blue-600 hover:text-blue-800 font-black underline cursor-pointer bg-transparent border-none p-0 inline"
+                      className="text-[#5eead4] hover:underline font-bold bg-transparent border-none p-0 inline cursor-pointer"
                     >
                       Log in to your account
                     </button>
@@ -529,42 +461,42 @@ export function AuthModal() {
                   <button
                     type="button"
                     onClick={() => setStep("input")}
-                    className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer bg-transparent border-none"
+                    className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer bg-transparent border-none"
                   >
                     <ArrowLeft className="w-4 h-4" />
                   </button>
-                  <h3 className="text-lg font-black text-slate-900">
+                  <h3 className="text-lg font-black text-white">
                     Verify {authMode === "phone" ? "Mobile Number" : "Email"}
                   </h3>
                 </div>
 
-                <p className="text-xs text-slate-600 leading-normal">
+                <p className="text-xs text-slate-400 leading-normal">
                   Enter the 6-digit OTP code sent to{" "}
-                  <strong className="text-slate-950 font-bold">{activeIdentifier}</strong>.
+                  <strong className="text-white font-bold">{activeIdentifier}</strong>.
                   <button
                     type="button"
                     onClick={() => setStep("input")}
-                    className="ml-2 text-blue-600 hover:text-blue-800 font-bold underline bg-transparent border-none cursor-pointer"
+                    className="ml-2 text-[#5eead4] hover:underline font-bold bg-transparent border-none cursor-pointer"
                   >
                     Edit
                   </button>
                 </p>
 
                 {/* Real SMS Delivery Notification Card */}
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-500/5 to-orange-500/15 border border-amber-300 text-slate-800 space-y-2 text-left shadow-xs">
+                <div className="p-4 rounded-2xl bg-[#1e272c] border border-slate-700/80 text-slate-300 space-y-2 text-left shadow-inner">
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-black text-amber-950">
-                      <Smartphone className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span className="flex items-center gap-1.5 text-xs font-black text-[#ff7070]">
+                      <Smartphone className="w-4 h-4 text-[#ff7070] shrink-0" />
                       <span>OTP Sent via SMS</span>
                     </span>
-                    <span className="text-[10px] font-bold bg-amber-200/90 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300">
+                    <span className="text-[10px] font-bold bg-[#ff7070]/20 text-[#ff8888] px-2.5 py-0.5 rounded-full border border-[#ff7070]/30">
                       Mobile SMS Inbox
                     </span>
                   </div>
-                  <p className="text-xs text-slate-700 leading-relaxed font-outfit">
-                    A 6-digit verification code with our <strong>Welcome to SFM Travels</strong> message has been dispatched directly to the SMS inbox of <strong className="text-slate-950 font-mono">{activeIdentifier}</strong>.
+                  <p className="text-xs text-slate-300 leading-relaxed font-outfit">
+                    A 6-digit verification code with our <strong>Welcome to SFM Travels</strong> message has been dispatched directly to the SMS inbox of <strong className="text-white font-mono">{activeIdentifier}</strong>.
                   </p>
-                  <p className="text-[11px] text-amber-800 font-medium">
+                  <p className="text-[11px] text-teal-300 font-medium">
                     Please check your text messages / SMS inbox and enter the 6-digit code below.
                   </p>
                 </div>
@@ -584,44 +516,44 @@ export function AuthModal() {
                       value={val}
                       onChange={(e) => handleOtpChange(idx, e.target.value)}
                       onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                      className="w-10 sm:w-12 h-12 text-center text-lg sm:text-xl font-black text-slate-900 bg-white border-2 border-slate-200 focus:border-amber-500 rounded-xl focus:outline-none transition-all shadow-2xs"
+                      className="w-10 sm:w-12 h-12 text-center text-lg sm:text-xl font-black text-white bg-[#1e272c] border-2 border-slate-700 focus:border-[#ff7070] rounded-xl focus:outline-none transition-all shadow-inner"
                     />
                   ))}
                 </div>
 
                 {/* Timer & Resend */}
-                <div className="flex items-center justify-between text-xs font-bold text-slate-600">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-400">
                   <span>
                     {resendTimer > 0 ? (
                       `Resend OTP in 00:${resendTimer < 10 ? `0${resendTimer}` : resendTimer}`
                     ) : (
-                      <span className="text-emerald-700">Didn't receive code?</span>
+                      <span className="text-teal-300">Didn't receive code?</span>
                     )}
                   </span>
                   <button
                     type="button"
                     disabled={!canResend || loading}
                     onClick={handleResend}
-                    className="text-blue-600 hover:text-blue-800 disabled:text-slate-400 underline font-bold bg-transparent border-none cursor-pointer disabled:cursor-not-allowed"
+                    className="text-[#5eead4] hover:underline disabled:text-slate-600 underline font-bold bg-transparent border-none cursor-pointer disabled:cursor-not-allowed"
                   >
                     Resend OTP
                   </button>
                 </div>
 
-                {/* Verify Button (Golden Background, Black Text) */}
+                {/* Verify Button */}
                 <button
                   type="button"
                   onClick={() => triggerVerify(otpValues.join(""))}
                   disabled={loading || otpValues.some((d) => !d)}
-                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-600 hover:to-amber-700 disabled:opacity-60 disabled:cursor-not-allowed text-slate-950 font-black text-sm tracking-wide uppercase transition-all shadow-lg shadow-amber-500/25 cursor-pointer flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] border-none"
+                  className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#ff6b6b] via-[#ff8477] to-[#5eead4] hover:opacity-95 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 text-white font-black text-sm tracking-widest uppercase transition-all shadow-lg shadow-[#ff6b6b]/25 cursor-pointer flex items-center justify-center gap-2 border-none"
                 >
                   {loading ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
-                      <span className="text-slate-950 font-black">Verifying...</span>
+                      <Loader2 className="w-4 h-4 animate-spin text-white" />
+                      <span className="text-white font-black">Verifying...</span>
                     </>
                   ) : (
-                    <span className="text-slate-950 font-black">VERIFY & PROCEED</span>
+                    <span className="text-white font-black">VERIFY & PROCEED</span>
                   )}
                 </button>
               </div>
@@ -633,19 +565,19 @@ export function AuthModal() {
             {step === "register" && (
               <form onSubmit={handleCompleteRegistration} className="space-y-3 animate-fade-in">
                 <div className="mb-2">
-                  <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold mb-1 border border-emerald-200">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-500/10 text-teal-300 text-[11px] font-bold mb-1 border border-teal-500/20">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-teal-400" />
                     <span>{authMode === "phone" ? "Mobile Verified" : "Gmail Verified"}</span>
                   </div>
-                  <h3 className="text-lg font-black text-slate-900">Set Password & Register</h3>
-                  <p className="text-xs text-slate-600">
+                  <h3 className="text-lg font-black text-white">Set Password & Register</h3>
+                  <p className="text-xs text-slate-400">
                     Create a password to complete your account registration and store your traveler profile.
                   </p>
                 </div>
 
                 {/* Full Name */}
                 <div>
-                  <label className="block text-xs font-black text-slate-700 tracking-wide uppercase mb-1">
+                  <label className="block text-xs font-black text-slate-400 tracking-wide uppercase mb-1">
                     Full Name *
                   </label>
                   <input
@@ -654,15 +586,15 @@ export function AuthModal() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Prashant Sharma"
-                    className="w-full px-3.5 py-2 text-sm font-bold text-slate-900 border-2 border-slate-200 focus:border-blue-600 rounded-xl focus:outline-none transition-all"
+                    className="w-full px-4 py-2.5 text-sm font-bold text-white bg-[#1e272c] border border-slate-700/80 rounded-full focus:border-[#ff7070] focus:outline-none transition-all"
                     autoFocus
                   />
                 </div>
 
-                {/* Secondary Contact: Email if phone verified, Phone if email verified */}
+                {/* Secondary Contact */}
                 <div>
-                  <label className="block text-xs font-black text-slate-700 tracking-wide uppercase mb-1">
-                    {authMode === "phone" ? "Email Address (For Booking Vouchers & Tickets) *" : "Mobile Number (For WhatsApp Updates & SMS) *"}
+                  <label className="block text-xs font-black text-slate-400 tracking-wide uppercase mb-1">
+                    {authMode === "phone" ? "Email Address (For Vouchers & Tickets) *" : "Mobile Number (For WhatsApp Updates) *"}
                   </label>
                   <input
                     type={authMode === "phone" ? "email" : "tel"}
@@ -670,14 +602,14 @@ export function AuthModal() {
                     value={secondaryContact}
                     onChange={(e) => setSecondaryContact(e.target.value)}
                     placeholder={authMode === "phone" ? "e.g. name@gmail.com" : "e.g. 9876543210"}
-                    className="w-full px-3.5 py-2 text-sm font-bold text-slate-900 border-2 border-slate-200 focus:border-blue-600 rounded-xl focus:outline-none transition-all"
+                    className="w-full px-4 py-2.5 text-sm font-bold text-white bg-[#1e272c] border border-slate-700/80 rounded-full focus:border-[#ff7070] focus:outline-none transition-all"
                   />
                 </div>
 
                 {/* Set Password */}
                 <div>
-                  <label className="block text-xs font-black text-slate-700 tracking-wide uppercase mb-1">
-                    Set Password * <span className="text-[10px] text-slate-400 font-normal lowercase">(minimum 6 characters)</span>
+                  <label className="block text-xs font-black text-slate-400 tracking-wide uppercase mb-1">
+                    Set Password * <span className="text-[10px] text-slate-500 font-normal lowercase">(minimum 6 characters)</span>
                   </label>
                   <div className="relative">
                     <input
@@ -687,12 +619,12 @@ export function AuthModal() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Create a strong password"
-                      className="w-full pl-3.5 pr-10 py-2 text-sm font-bold text-slate-900 border-2 border-slate-200 focus:border-blue-600 rounded-xl focus:outline-none transition-all"
+                      className="w-full pl-4 pr-10 py-2.5 text-sm font-bold text-white bg-[#1e272c] border border-slate-700/80 rounded-full focus:border-[#ff7070] focus:outline-none transition-all"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 bg-transparent border-none cursor-pointer"
+                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-white bg-transparent border-none cursor-pointer"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -701,7 +633,7 @@ export function AuthModal() {
 
                 {/* Re-enter Password (Confirm Password) */}
                 <div>
-                  <label className="block text-xs font-black text-slate-700 tracking-wide uppercase mb-1">
+                  <label className="block text-xs font-black text-slate-400 tracking-wide uppercase mb-1">
                     Re-enter Password *
                   </label>
                   <div className="relative">
@@ -712,39 +644,33 @@ export function AuthModal() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter password to confirm"
-                      className={`w-full pl-3.5 pr-10 py-2 text-sm font-bold text-slate-900 border-2 rounded-xl focus:outline-none transition-all ${
+                      className={`w-full pl-4 pr-10 py-2.5 text-sm font-bold text-white bg-[#1e272c] border rounded-full focus:outline-none transition-all ${
                         confirmPassword
                           ? password === confirmPassword
-                            ? "border-emerald-500 bg-emerald-50/20"
-                            : "border-rose-400 bg-rose-50/20"
-                          : "border-slate-200 focus:border-blue-600"
+                            ? "border-emerald-500"
+                            : "border-rose-400"
+                          : "border-slate-700/80 focus:border-[#ff7070]"
                       }`}
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 bg-transparent border-none cursor-pointer"
+                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-white bg-transparent border-none cursor-pointer"
                     >
                       {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
-                  {confirmPassword && password !== confirmPassword && (
-                    <p className="text-[11px] text-rose-600 font-bold mt-1">Passwords do not match.</p>
-                  )}
-                  {confirmPassword && password === confirmPassword && (
-                    <p className="text-[11px] text-emerald-600 font-bold mt-1">✓ Passwords match</p>
-                  )}
                 </div>
 
                 {/* Preferred Holiday Style */}
                 <div>
-                  <label className="block text-xs font-black text-slate-700 tracking-wide uppercase mb-1">
+                  <label className="block text-xs font-black text-slate-400 tracking-wide uppercase mb-1">
                     Preferred Holiday Style
                   </label>
                   <select
                     value={travelStyle}
                     onChange={(e) => setTravelStyle(e.target.value)}
-                    className="w-full px-3.5 py-2 text-xs font-bold text-slate-900 border-2 border-slate-200 focus:border-blue-600 rounded-xl focus:outline-none transition-all bg-white"
+                    className="w-full px-4 py-2 text-xs font-bold text-white border border-slate-700/80 rounded-full focus:border-[#ff7070] focus:outline-none transition-all bg-[#1e272c]"
                   >
                     <option value="Customized Vacation">Customized Vacation (Couples & Families)</option>
                     <option value="Luxury & Villa Stays">Luxury & 5-Star Villa Stays</option>
@@ -757,32 +683,17 @@ export function AuthModal() {
                 <button
                   type="submit"
                   disabled={loading || (confirmPassword !== "" && password !== confirmPassword)}
-                  className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 disabled:from-slate-200 disabled:to-slate-300 disabled:text-slate-400 text-slate-950 font-black text-sm tracking-wide uppercase transition-all shadow-md shadow-amber-500/25 cursor-pointer disabled:cursor-not-allowed flex items-center justify-center gap-2 hover:scale-[1.01] border-none"
+                  className="w-full mt-2 py-3 px-6 rounded-full bg-gradient-to-r from-[#ff6b6b] via-[#ff8477] to-[#5eead4] hover:opacity-95 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 text-white font-black text-sm tracking-widest uppercase transition-all shadow-lg shadow-[#ff6b6b]/25 cursor-pointer disabled:cursor-not-allowed flex items-center justify-center gap-2 border-none"
                 >
                   {loading ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin text-white" />
                       <span>Saving Profile & Password...</span>
                     </>
                   ) : (
                     <span>SET PASSWORD & REGISTER</span>
                   )}
                 </button>
-
-                <p className="text-[11px] text-slate-500 text-center pt-2">
-                  Already have an account?{" "}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      closeAuthModal();
-                      window.history.pushState({}, "", "/login");
-                      window.dispatchEvent(new PopStateEvent("popstate"));
-                    }}
-                    className="text-blue-600 hover:text-blue-800 font-bold underline bg-transparent border-none cursor-pointer"
-                  >
-                    Go to Password Login &rarr;
-                  </button>
-                </p>
               </form>
             )}
 
@@ -791,18 +702,18 @@ export function AuthModal() {
             {/* ------------------------------------------------------------- */}
             {step === "success" && (
               <div className="py-8 text-center space-y-4 animate-scale-in">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
+                <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
                   <CheckCircle2 className="w-9 h-9" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-black text-slate-900">
+                  <h3 className="text-xl font-black text-white">
                     Welcome to SFM Travels!
                   </h3>
-                  <p className="text-xs text-slate-600 mt-1">
+                  <p className="text-xs text-slate-400 mt-1">
                     {user?.fullName ? `Hello, ${user.fullName}. Your account has been saved in the collection.` : "Your account is ready."}
                   </p>
                   {user?.memberId && (
-                    <div className="inline-block mt-3 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-mono font-bold">
+                    <div className="inline-block mt-3 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs font-mono font-bold">
                       Member ID: {user.memberId}
                     </div>
                   )}
@@ -810,19 +721,124 @@ export function AuthModal() {
               </div>
             )}
           </div>
+        </div>
 
-          {/* Legal / Terms footer */}
-          <p className="text-[10px] text-slate-400 text-center mt-5 pt-3 border-t border-slate-100 leading-normal">
-            By proceeding, you agree to SFM Travels'{" "}
-            <a href="/privacy-policy" className="text-blue-600 underline font-medium" target="_blank" rel="noreferrer">
-              Privacy Policy
-            </a>
-            ,{" "}
-            <a href="/terms-and-conditions" className="text-blue-600 underline font-medium" target="_blank" rel="noreferrer">
-              User Agreement
-            </a>{" "}
-            and T&Cs.
-          </p>
+        {/* ============================================================= */}
+        {/* RIGHT COLUMN: Scenic Travel Twilight Visual (Pinterest Right) */}
+        {/* ============================================================= */}
+        <div className="w-full md:w-[50%] relative overflow-hidden flex flex-col justify-between p-7 sm:p-10 min-h-[380px] md:min-h-full border-t md:border-t-0 md:border-l border-slate-700/50">
+          {/* Background Travel Dusk Image */}
+          <img
+            src={sfmKashmir}
+            alt="Scenic Travel Lake and Mountains"
+            className="absolute inset-0 w-full h-full object-cover select-none brightness-90"
+          />
+          {/* Atmospheric Dusk Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#141b1f]/85 via-[#182329]/75 to-[#101518]/92 backdrop-blur-[0.5px]" />
+
+          {/* Top Brand Watermark */}
+          <div className="relative z-10 flex items-center justify-between">
+            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/10 shadow-md">
+              <img src={sfmLogo} alt="SFM Logo" className="w-5 h-5 object-contain" />
+              <span className="text-[11px] font-bold text-slate-200 tracking-wider uppercase font-outfit">SFM Travels</span>
+            </div>
+          </div>
+
+          {/* Center Social / Quick Sign-Up Content */}
+          <div className="relative z-10 my-auto py-6 text-center">
+            <h3 className="text-2xl sm:text-3xl font-black text-[#ff7070] tracking-tight">Sign Up</h3>
+            <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1">Using your social media account</p>
+
+            {/* Three Circular Social Buttons (Gmail, WhatsApp, Mobile SMS) */}
+            <div className="my-8 flex items-center justify-center gap-6 sm:gap-8">
+              {/* Gmail / Google */}
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthMode("email");
+                  setStep("input");
+                }}
+                className="flex flex-col items-center gap-2 group cursor-pointer bg-transparent border-none"
+              >
+                <div className="w-14 h-14 rounded-full border border-teal-300/40 bg-[#162025]/85 backdrop-blur-md flex items-center justify-center text-teal-300 group-hover:border-[#ff7070] group-hover:text-[#ff7070] group-hover:scale-110 shadow-xl shadow-black/50 transition-all">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <span className="text-[11px] font-semibold text-slate-300 group-hover:text-white transition-colors">Gmail</span>
+              </button>
+
+              {/* WhatsApp Specialist */}
+              <button
+                type="button"
+                onClick={() => window.open("https://wa.me/919711038584?text=Hi%20SFM%20Travels,%20I%20would%20like%20to%20plan%20my%20trip", "_blank")}
+                className="flex flex-col items-center gap-2 group cursor-pointer bg-transparent border-none"
+              >
+                <div className="w-14 h-14 rounded-full border border-teal-300/40 bg-[#162025]/85 backdrop-blur-md flex items-center justify-center text-teal-300 group-hover:border-[#ff7070] group-hover:text-[#ff7070] group-hover:scale-110 shadow-xl shadow-black/50 transition-all">
+                  <MessageCircle className="w-5 h-5" />
+                </div>
+                <span className="text-[11px] font-semibold text-slate-300 group-hover:text-white transition-colors">WhatsApp</span>
+              </button>
+
+              {/* Mobile SMS */}
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthMode("phone");
+                  setStep("input");
+                }}
+                className="flex flex-col items-center gap-2 group cursor-pointer bg-transparent border-none"
+              >
+                <div className="w-14 h-14 rounded-full border border-teal-300/40 bg-[#162025]/85 backdrop-blur-md flex items-center justify-center text-teal-300 group-hover:border-[#ff7070] group-hover:text-[#ff7070] group-hover:scale-110 shadow-xl shadow-black/50 transition-all">
+                  <Smartphone className="w-5 h-5" />
+                </div>
+                <span className="text-[11px] font-semibold text-slate-300 group-hover:text-white transition-colors">Mobile SMS</span>
+              </button>
+            </div>
+
+            {/* Agreement / Terms Checkbox */}
+            <div className="flex items-center justify-center gap-2 text-xs text-slate-300">
+              <input
+                type="checkbox"
+                id="terms-agree"
+                defaultChecked
+                className="w-3.5 h-3.5 rounded accent-[#ff7070] bg-[#1a2327] border-slate-600"
+              />
+              <label htmlFor="terms-agree" className="cursor-pointer select-none">
+                By signing up i agree with{" "}
+                <a
+                  href="/terms-and-conditions"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#ff7070] hover:underline font-bold"
+                >
+                  terms
+                </a>
+                {" & "}
+                <a
+                  href="/privacy-policy"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#5eead4] hover:underline font-bold"
+                >
+                  privacy policy
+                </a>
+              </label>
+            </div>
+          </div>
+
+          {/* Bottom Link */}
+          <div className="relative z-10 flex items-center justify-between text-xs pt-3 border-t border-white/10">
+            <span className="text-slate-400">SFM Traveler Club</span>
+            <button
+              type="button"
+              onClick={() => {
+                setAuthMode("phone");
+                setStep("input");
+              }}
+              className="text-slate-300 hover:text-white font-medium underline bg-transparent border-none cursor-pointer"
+            >
+              Create account
+            </button>
+          </div>
         </div>
       </div>
     </div>

@@ -306,7 +306,7 @@ export const InlineEnquiryForm = memo(function InlineEnquiryForm({
           <p><strong>Destination:</strong> {submittedData.travel}</p>
           {submittedData.voucherCode && (
             <p className="text-emerald-700 font-extrabold pt-1 border-t border-emerald-100 flex items-center justify-between">
-              <span>🪔 Diwali Member Voucher:</span>
+              <span>Voucher Discount:</span>
               <span className="font-mono bg-emerald-100 px-2 py-0.5 rounded text-emerald-800">
                 -₹{submittedData.discountAmount || 5000} ({submittedData.voucherCode})
               </span>
@@ -476,72 +476,6 @@ export const InlineEnquiryForm = memo(function InlineEnquiryForm({
           className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl px-4 py-3 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 font-medium transition-all outline-none font-outfit"
           style={{ color: "#0f172a", backgroundColor: "#f8fafc" }}
         />
-      </div>
-
-      {/* Diwali Member Voucher Field */}
-      <div className="p-3.5 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-orange-500/10 border border-amber-300/80 rounded-2xl space-y-2">
-        <div className="flex items-center justify-between">
-          <label
-            htmlFor="sfm_voucher_code"
-            className="text-xs font-bold text-slate-800 flex items-center gap-1.5 uppercase tracking-wider font-outfit"
-          >
-            <span>🪔</span>
-            <span>Have a ₹5,000 Diwali Member Voucher?</span>
-          </label>
-          {appliedVoucher && (
-            <span className="text-[10px] bg-emerald-600 text-white font-black px-2 py-0.5 rounded-full shadow-xs">
-              ₹5,000 APPLIED
-            </span>
-          )}
-        </div>
-
-        <div className="flex gap-2">
-          <input
-            id="sfm_voucher_code"
-            type="text"
-            value={voucherCode}
-            onChange={(e) => {
-              setVoucherCode(e.target.value.toUpperCase());
-              if (voucherError) setVoucherError("");
-            }}
-            disabled={!!appliedVoucher || validatingVoucher}
-            placeholder="e.g. DIWALI-SFM-XXXXXX"
-            className="flex-1 bg-white border border-amber-300 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono uppercase tracking-wider text-slate-900 outline-none transition-all placeholder:normal-case placeholder:font-sans placeholder:tracking-normal font-bold"
-          />
-          {appliedVoucher ? (
-            <button
-              type="button"
-              onClick={() => {
-                setAppliedVoucher(null);
-                setVoucherCode("");
-              }}
-              className="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl transition-all cursor-pointer"
-            >
-              Remove
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={handleValidateVoucher}
-              disabled={validatingVoucher || !voucherCode.trim()}
-              className="px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs rounded-xl transition-all disabled:opacity-40 cursor-pointer shadow-sm active:scale-95"
-            >
-              {validatingVoucher ? "Checking..." : "Apply Code"}
-            </button>
-          )}
-        </div>
-
-        {voucherError && (
-          <p className="text-[11px] text-rose-600 font-bold animate-fade-in font-outfit">
-            ⚠️ {voucherError}
-          </p>
-        )}
-        {appliedVoucher && (
-          <p className="text-[11px] text-emerald-800 font-bold flex items-center gap-1 animate-fade-in font-outfit">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>{appliedVoucher.message}</span>
-          </p>
-        )}
       </div>
 
       {/* Submit Button */}
