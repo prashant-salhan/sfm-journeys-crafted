@@ -29,6 +29,7 @@ import { InlineEnquiryForm } from "@/components/InlineEnquiryForm";
 import { ItineraryModal } from "@/components/ItineraryModal";
 import { CircularSocialMenu } from "@/components/CircularSocialMenu";
 import { FloatingEventsWidget } from "@/components/FloatingEventsWidget";
+import { AuthModal } from "@/components/AuthModal";
 import { SingaporeItineraryPage } from "@/routes/singapore-itinerary";
 import { VietnamItineraryPage } from "@/routes/vietnam-itinerary";
 import { ThailandItineraryPage } from "@/routes/thailand-itinerary";
@@ -1275,6 +1276,7 @@ export default function App() {
     <AuthProvider>
       <CurrencyProvider>
         {renderContent()}
+        <AuthModal />
         {!isAdmin && !isAuthOrPanel && <FloatingEventsWidget />}
       </CurrencyProvider>
     </AuthProvider>

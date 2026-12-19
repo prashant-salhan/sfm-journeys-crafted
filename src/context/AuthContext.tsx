@@ -50,7 +50,8 @@ interface AuthContextType {
   isLoading: boolean;
   isAuthModalOpen: boolean;
   authModalInitialMode: "phone" | "email";
-  openAuthModal: (defaultMode?: "phone" | "email") => void;
+  authModalInitialTab: "otp_flow" | "password_login";
+  openAuthModal: (defaultMode?: "phone" | "email", initialTab?: "otp_flow" | "password_login") => void;
   closeAuthModal: () => void;
   sendOtp: (
     identifier: string,
@@ -58,6 +59,8 @@ interface AuthContextType {
   ) => Promise<{
     success: boolean;
     isExistingUser?: boolean;
+    smsSent?: boolean;
+    emailSent?: boolean;
     debugOtp?: string;
     whatsappUrl?: string;
     message?: string;
@@ -81,6 +84,7 @@ interface AuthContextType {
     preferredDestinations?: string[];
     password?: string;
     confirmPassword?: string;
+    authProvider?: "phone_otp" | "email_otp" | "password";
   }) => Promise<{ success: boolean; user?: TravelerUser; error?: string }>;
   login: (data: LoginData) => Promise<{ success: boolean; error?: string }>;
   register: (data: RegisterData) => Promise<{ success: boolean; error?: string }>;
@@ -132,9 +136,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalInitialMode, setAuthModalInitialMode] = useState<"phone" | "email">("phone");
+  const [authModalInitialTab, setAuthModalInitialTab] = useState<"otp_flow" | "password_login">("otp_flow");
 
-  const openAuthModal = useCallback((defaultMode?: "phone" | "email") => {
-    if (defaultMode) setAuthModalInitialMode(defaultMode);
+  const openAuthModal = useCallback((defaultMode?: "phone" | "email", initialTab?: "otp_flow" | "password_login") => {
+    setAuthModalInitialMode(defaultMode || "phone");
+    setAuthModalInitialTab(initialTab || "otp_flow");
     setIsAuthModalOpen(true);
   }, []);
 
@@ -158,6 +164,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return {
           success: true,
           isExistingUser: data.isExistingUser,
+          smsSent: data.smsSent,
+          emailSent: data.emailSent,
           debugOtp: data.debugOtp,
           whatsappUrl: data.whatsappUrl,
           message: data.message,
@@ -165,19 +173,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       return { success: false, error: data?.error || "Failed to send OTP." };
     } catch (err: unknown) {
-      console.warn("[sendOtp API Warning]:", err);
-      // Offline fallback: generate mock OTP for seamless offline testing
+      console.warn("[sendOtp API Error]:", err);
       setIsLoading(false);
       return {
-        success: true,
-        isExistingUser: false,
-        debugOtp: "123456",
-        message: `Simulation OTP sent to ${identifier}`,
+        success: false,
+        error: "Unable to reach the authentication server. Please ensure the backend server is running.",
       };
     }
   }, []);
 
-  // Verify OTP (Automatic login if existing user, or prompt for name)
+  // Verify OTP (Automatic login if existing user in MongoDB Atlas, or proceed to registration)
   const verifyOtp = useCallback(async (identifier: string, otp: string) => {
     setIsLoading(true);
     const apiBase = getAuthApiBase();
@@ -192,7 +197,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (res.ok && data?.success) {
         if (!data.isNewUser && data.user) {
           setUser(data.user);
-          setToken(data.token || `sfm_token_${Date.now()}`);
+          setToken(data.token || null);
         }
         return {
           success: true,
@@ -203,17 +208,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       return { success: false, error: data?.error || "Invalid OTP entered." };
     } catch (err: unknown) {
-      console.warn("[verifyOtp API Warning]:", err);
-      if (otp === "123456") {
-        setIsLoading(false);
-        return { success: true, isNewUser: true, message: "Demo OTP verified!" };
-      }
+      console.warn("[verifyOtp API Error]:", err);
       setIsLoading(false);
-      return { success: false, error: "Failed to verify OTP." };
+      return {
+        success: false,
+        error: "Unable to reach the verification server. Please try again.",
+      };
     }
   }, []);
 
-  // Register user after OTP verified
+  // Register user in MongoDB Atlas after OTP verified
   const registerWithOtp = useCallback(async (data: {
     fullName: string;
     email: string;
@@ -222,6 +226,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     preferredDestinations?: string[];
     password?: string;
     confirmPassword?: string;
+    authProvider?: "phone_otp" | "email_otp" | "password";
   }) => {
     setIsLoading(true);
     const apiBase = getAuthApiBase();
@@ -235,30 +240,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setIsLoading(false);
       if (res.ok && json?.success && json.user) {
         setUser(json.user);
-        setToken(json.token || `sfm_token_${Date.now()}`);
+        setToken(json.token || null);
         return { success: true, user: json.user };
       }
       return { success: false, error: json?.error || "Registration failed." };
     } catch (err: unknown) {
-      console.warn("[registerWithOtp API Warning]:", err);
-      const randomDigits = Math.floor(100000 + Math.random() * 900000);
-      const localUser: TravelerUser = {
-        id: `local_usr_${Date.now()}`,
-        fullName: data.fullName.trim(),
-        email: data.email.trim().toLowerCase(),
-        phone: data.phone.trim(),
-        memberId: `SFM-${randomDigits}`,
-        role: "traveler",
-        preferredDestinations: data.preferredDestinations || ["Kashmir", "Dubai"],
-        travelStyle: data.travelStyle || "Customized Vacation",
-        savedWishlist: [],
-        createdAt: new Date().toISOString(),
-        lastLoginAt: new Date().toISOString(),
-      };
-      setUser(localUser);
-      setToken(`sfm_token_${Date.now()}`);
+      console.warn("[registerWithOtp API Error]:", err);
       setIsLoading(false);
-      return { success: true, user: localUser };
+      return {
+        success: false,
+        error: "Unable to save your account to the database. Please check your connection and try again.",
+      };
     }
   }, []);
 
@@ -279,12 +271,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [token]);
 
-  // Register
+  // Verify existing session token against MongoDB Atlas on initial mount
+  useEffect(() => {
+    if (!token) return;
+    if (token.startsWith("sfm_local_token_") || token.startsWith("sfm_demo_token_") || user?.id?.startsWith("local_usr_")) {
+      setUser(null);
+      setToken(null);
+      return;
+    }
+    const apiBase = getAuthApiBase();
+    fetch(`${apiBase}/api/auth/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => res.json().catch(() => null).then((json) => ({ ok: res.ok, status: res.status, json })))
+      .then(({ ok, status, json }) => {
+        if (ok && json?.authenticated && json.user) {
+          setUser(json.user);
+        } else if (status === 401 || status === 404) {
+          setUser(null);
+          setToken(null);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  // Register (Persisted directly in MongoDB Atlas 'registered_users' collection)
   const register = useCallback(async (data: RegisterData) => {
     setIsLoading(true);
     const apiBase = getAuthApiBase();
 
-    // 1. Try Primary / Remote API
     try {
       const res = await fetch(`${apiBase}/api/auth/register`, {
         method: "POST",
@@ -293,86 +308,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
 
       const json = await res.json().catch(() => null);
+      setIsLoading(false);
 
       if (res.ok && json?.success && json.user) {
         setUser(json.user);
-        setToken(json.token || `sfm_token_${Date.now()}`);
-        setIsLoading(false);
+        setToken(json.token || null);
         return { success: true };
       }
 
-      if (json && !json.success) {
-        setIsLoading(false);
-        return { success: false, error: json.error || "Registration failed." };
-      }
+      return { success: false, error: json?.error || "Registration failed. Please try again." };
     } catch (apiErr) {
-      console.warn("[Register API Attempt]:", apiErr);
-    }
-
-    // 2. Fallback to Local Persistent Account Registration (Seamless Localhost & Offline Experience)
-    try {
-      const cleanEmail = data.email.trim().toLowerCase();
-      const cleanPhone = data.phone.trim();
-      const randomDigits = Math.floor(100000 + Math.random() * 900000);
-      const memberId = `SFM-${randomDigits}`;
-
-      const localUser: TravelerUser = {
-        id: `local_usr_${Date.now()}`,
-        fullName: data.fullName.trim(),
-        email: cleanEmail,
-        phone: cleanPhone,
-        memberId,
-        role: "traveler",
-        preferredDestinations: ["Kashmir", "Dubai", "Singapore"],
-        travelStyle: "Customized Vacation",
-        savedWishlist: [],
-        createdAt: new Date().toISOString(),
-        lastLoginAt: new Date().toISOString(),
-      };
-
-      // Also persist to all-accounts registry in localStorage for demo login testing
-      const allAccountsRaw = localStorage.getItem("sfm_registered_users_registry") || "[]";
-      let allAccounts: TravelerUser[] = [];
-      try {
-        allAccounts = JSON.parse(allAccountsRaw);
-      } catch {
-        allAccounts = [];
-      }
-
-      // Check if already in registry
-      const exists = allAccounts.find(
-        (a) => a.email.toLowerCase() === cleanEmail || a.phone === cleanPhone
-      );
-      if (exists) {
-        setIsLoading(false);
-        return {
-          success: false,
-          error: "An account with this email or phone already exists. Please log in.",
-        };
-      }
-
-      allAccounts.push(localUser);
-      localStorage.setItem("sfm_registered_users_registry", JSON.stringify(allAccounts));
-
-      setUser(localUser);
-      setToken(`sfm_local_token_${Date.now()}`);
-      setIsLoading(false);
-      return { success: true };
-    } catch (fallbackErr: unknown) {
+      console.warn("[Register API Error]:", apiErr);
       setIsLoading(false);
       return {
         success: false,
-        error: (fallbackErr as Error)?.message || "Failed to create account. Please try again.",
+        error: "Unable to connect to the registration server. Please ensure the backend & database are online.",
       };
     }
   }, []);
 
-  // Login
+  // Login (Verified against MongoDB Atlas 'registered_users' collection)
   const login = useCallback(async (data: LoginData) => {
     setIsLoading(true);
     const apiBase = getAuthApiBase();
 
-    // 1. Try Primary / Remote API
     try {
       const res = await fetch(`${apiBase}/api/auth/login`, {
         method: "POST",
@@ -381,82 +340,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
 
       const json = await res.json().catch(() => null);
+      setIsLoading(false);
 
       if (res.ok && json?.success && json.user) {
         setUser(json.user);
-        setToken(json.token || `sfm_token_${Date.now()}`);
-        setIsLoading(false);
+        setToken(json.token || null);
         return { success: true };
       }
 
-      if (json && !json.success) {
-        // If server explicitly denied with a specific error (e.g. "Incorrect password")
-        if (res.status === 401 && json.error?.toLowerCase().includes("incorrect password")) {
-          setIsLoading(false);
-          return { success: false, error: json.error };
-        }
-      }
-    } catch (apiErr) {
-      console.warn("[Login API Attempt]:", apiErr);
-    }
-
-    // 2. Check local registered users registry
-    try {
-      const input = data.identifier.trim().toLowerCase();
-      const allAccountsRaw = localStorage.getItem("sfm_registered_users_registry") || "[]";
-      let allAccounts: TravelerUser[] = [];
-      try {
-        allAccounts = JSON.parse(allAccountsRaw);
-      } catch {
-        allAccounts = [];
-      }
-
-      const matched = allAccounts.find(
-        (a) =>
-          a.email.toLowerCase() === input ||
-          a.phone.toLowerCase() === input ||
-          a.memberId.toLowerCase() === input
-      );
-
-      if (matched) {
-        matched.lastLoginAt = new Date().toISOString();
-        setUser(matched);
-        setToken(`sfm_local_token_${Date.now()}`);
-        setIsLoading(false);
-        return { success: true };
-      }
-
-      // 3. Demo Account auto-provision for test/demo ease
-      if (input.includes("demo") || input.includes("test") || input === "traveler") {
-        const demoUser: TravelerUser = {
-          id: "demo_traveler_001",
-          fullName: "Rahul Verma",
-          email: "traveler.rahul@gmail.com",
-          phone: "+91 98765 43210",
-          memberId: "SFM-884920",
-          role: "traveler",
-          preferredDestinations: ["Kashmir", "Bali", "Singapore & Cruise"],
-          travelStyle: "Family Luxury Vacation",
-          savedWishlist: ["Kashmir Paradise", "Bali Villa Retreat"],
-          createdAt: new Date().toISOString(),
-          lastLoginAt: new Date().toISOString(),
-        };
-        setUser(demoUser);
-        setToken(`sfm_demo_token_${Date.now()}`);
-        setIsLoading(false);
-        return { success: true };
-      }
-
-      setIsLoading(false);
       return {
         success: false,
-        error: "Account not found. Please check your credentials or register a new account.",
+        error: json?.error || "Account not found or invalid password. Please check your credentials.",
       };
-    } catch (err: unknown) {
+    } catch (apiErr) {
+      console.warn("[Login API Error]:", apiErr);
       setIsLoading(false);
       return {
         success: false,
-        error: (err as Error)?.message || "Failed to log in. Please try again.",
+        error: "Unable to reach the login server. Please ensure the backend & database are running.",
       };
     }
   }, []);
@@ -609,6 +510,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     isLoading,
     isAuthModalOpen,
     authModalInitialMode,
+    authModalInitialTab,
     openAuthModal,
     closeAuthModal,
     sendOtp,

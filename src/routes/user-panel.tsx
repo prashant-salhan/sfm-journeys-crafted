@@ -202,14 +202,14 @@ export function UserPanelPage() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => navigateTo("/login")}
+                  onClick={() => openAuthModal("phone", "password_login")}
                   className="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 px-4 rounded-xl transition-all cursor-pointer text-xs"
                 >
                   Password Login
                 </button>
                 <button
                   type="button"
-                  onClick={() => navigateTo("/register")}
+                  onClick={() => openAuthModal("phone", "otp_flow")}
                   className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-4 rounded-xl transition-all cursor-pointer text-xs"
                 >
                   Create Account

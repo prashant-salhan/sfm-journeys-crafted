@@ -3,7 +3,6 @@ import { Menu, X, Zap, FileCheck, Phone, Award, MapPin, Sparkles, ChevronDown, A
 import sfmLogo from "@/assets/sfm-logo.png";
 import { CurrencySelector } from "@/components/CurrencySelector";
 import { useAuth } from "@/context/AuthContext";
-import { AuthModal } from "@/components/AuthModal";
 
 interface NavbarProps {
   onPlanTripClick: (title?: string) => void;
@@ -1146,7 +1145,6 @@ export const Navbar = memo(function Navbar({
           </div>
         )}
       </header>
-      <AuthModal />
     </>
   );
 });
