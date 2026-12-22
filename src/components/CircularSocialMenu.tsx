@@ -1,5 +1,5 @@
 import { useState, memo } from "react";
-import { Linkedin, Instagram, Facebook, MessageCircle, Share2, Sparkles } from "lucide-react";
+import { Linkedin, Instagram, Facebook, MessageCircle, Share2 } from "lucide-react";
 
 export const CircularSocialMenu = memo(function CircularSocialMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -136,12 +136,6 @@ export const CircularSocialMenu = memo(function CircularSocialMenu() {
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-300 rounded-full animate-ping" />
             </>
           )}
-        </span>
-
-        {/* Hover Badge / Tooltip */}
-        <span className="absolute right-full mr-3 whitespace-nowrap bg-slate-950/90 backdrop-blur-md text-amber-300 text-[11px] font-black px-3 py-1 rounded-full border border-slate-800 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none flex items-center gap-1.5">
-          <Sparkles className="w-3 h-3 text-amber-400" />
-          {isOpen ? (isPaused ? "Click to Visit Social Page" : "Revolving Social Media Links") : "Connect & WhatsApp Us"}
         </span>
       </button>
     </div>
