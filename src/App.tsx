@@ -30,6 +30,7 @@ import { ItineraryModal } from "@/components/ItineraryModal";
 import { CircularSocialMenu } from "@/components/CircularSocialMenu";
 import { FloatingEventsWidget } from "@/components/FloatingEventsWidget";
 import { AuthModal } from "@/components/AuthModal";
+import { DeepJourneysHero } from "@/components/DeepJourneysHero";
 import { SingaporeItineraryPage } from "@/routes/singapore-itinerary";
 import { VietnamItineraryPage } from "@/routes/vietnam-itinerary";
 import { ThailandItineraryPage } from "@/routes/thailand-itinerary";
@@ -68,10 +69,12 @@ import sfmDubai from "@/assets/sfm-dubai.jpg";
 
 import baliHeroPic from "@/assets/bali/hero-1.jpg";
 import vietnamHeroPic from "@/assets/vietnam/hero-1.webp";
-import europeHeroPic from "@/assets/europe/hero-1.jpeg";
+import europeHeroPic from "@/assets/europe/europe-eiffel-blossom-hd.jpg";
 import malaysiaHeroPic from "@/assets/malaysia/hero-1.jpeg";
 import thailandHeroPic from "@/assets/thailand/hero-1.avif";
-import singaporeHeroPic from "@/assets/singapore/hero-1.jpg";
+import singaporeHeroPic from "@/assets/singapore-cruise/singapore-cruise-sunset-hd.jpg";
+import singaporeCruiseHeroPic from "@/assets/singapore-cruise/singapore-gardens-twilight-hd.jpg";
+import japanHeroPic from "@/assets/japan/hero-1.jpg";
 
 export const FEATURED_PACKAGES: IndiaPackage[] = [
   {
@@ -200,6 +203,62 @@ export const FEATURED_PACKAGES: IndiaPackage[] = [
       { day: 3, title: "Universal Studios Singapore", desc: "Full day at Universal Studios theme park with thrilling rides & character meet-and-greets." },
       { day: 4, title: "Gardens by the Bay & Sands SkyPark", desc: "Flower Dome, Cloud Forest conservatory, and 360-degree views from Sands SkyPark." },
       { day: 5, title: "Goodbye Singapore", desc: "Breakfast, hotel checkout, and private airport transfer for return flight." }
+    ]
+  },
+  {
+    id: "singapore-genting-dream-cruise",
+    title: "Singapore + Genting Dream Cruise",
+    category: "International & Luxury",
+    duration: "7 Days / 6 Nights",
+    description: "4 Nights 4-Star Singapore hotel + 2 Nights Genting Dream Cruise. Includes return flights, visa, Night Safari, Sentosa Island, Universal Studios, Gardens by the Bay & MBS Observation Deck.",
+    priceInr: 124000,
+    image: singaporeCruiseHeroPic,
+    badge: "Singapore + Cruise",
+    detailsUrl: "/singapore-cruise-itinerary",
+    rating: 4.9,
+    reviewsCount: 390,
+    inclusions: [
+      "Return Flights & 4★ Hotel Stay",
+      "02 Nights Genting Dream Cruise",
+      "Universal Studios & Sentosa Pass",
+      "Night Safari, Gardens & MBS Deck"
+    ],
+    itinerary: [
+      { day: 1, title: "Arrival in Singapore | Night Safari", desc: "Changi Airport pickup, 4★ hotel check-in, and evening Night Safari with unlimited tram ride." },
+      { day: 2, title: "Sentosa Island Full-Day Experience", desc: "One-way cable car, Madame Tussauds, Images of Singapore & Wings of Time night show." },
+      { day: 3, title: "Universal Studios Singapore", desc: "Full-day admission ticket to Universal Studios theme park." },
+      { day: 4, title: "Singapore City Tour & Gardens by the Bay", desc: "Cloud Forest, Flower Dome, and Marina Bay Sands Observation Deck." },
+      { day: 5, title: "Embark Genting Dream Cruise", desc: "Transfer to Singapore Cruise Port and embark Genting Dream luxury cruise." },
+      { day: 6, title: "Genting Dream Cruise Day at Sea", desc: "Full day enjoying onboard pools, entertainment shows & dining." },
+      { day: 7, title: "Cruise Disembarkation & Departure", desc: "Disembark and transfer to Changi Airport for your return flight." }
+    ]
+  },
+  {
+    id: "wonders-of-japan",
+    title: "Wonders of Japan Experience",
+    category: "International & Luxury",
+    duration: "7 Days / 6 Nights",
+    description: "Explore Tokyo Skytree, Mount Fuji 5th Station, Lake Ashi Cruise, Kyoto Fushimi Inari Shrine, Arashiyama Bamboo Grove & JR Shinkansen Bullet Train with return flights.",
+    priceInr: 149999,
+    image: japanHeroPic,
+    badge: "Japan Special",
+    detailsUrl: "/japan-itinerary",
+    rating: 4.9,
+    reviewsCount: 310,
+    inclusions: [
+      "06 Nights 4★ Tokyo & Kyoto Hotels",
+      "Return Flights & Shinkansen Pass",
+      "Mount Fuji & Hakone Lake Cruise",
+      "Tokyo Skytree & Kyoto Shrine Tours"
+    ],
+    itinerary: [
+      { day: 1, title: "Arrival in Tokyo & Shinjuku Neon Night", desc: "Airport pickup and transfer to 4★ Tokyo hotel; evening walk around Shinjuku." },
+      { day: 2, title: "Tokyo Highlights, Asakusa & Skytree", desc: "Senso-ji Temple, Shibuya Crossing & Tokyo Skytree observation deck." },
+      { day: 3, title: "Mount Fuji 5th Station & Lake Ashi Cruise", desc: "Mt. Fuji scenic views, Hakone Ropeway cable car & Lake Ashi sightseeing boat." },
+      { day: 4, title: "JR Shinkansen Bullet Train to Kyoto", desc: "High-speed Shinkansen rail transfer to Kyoto and Gion heritage district walk." },
+      { day: 5, title: "Fushimi Inari Shrine & Arashiyama Bamboo", desc: "Thousands of crimson torii gates, Golden Pavilion (Kinkaku-ji) & Bamboo Grove." },
+      { day: 6, title: "Nara Deer Park & Osaka Evening", desc: "Todai-ji Temple in Nara and evening food trail at Dotonbori, Osaka." },
+      { day: 7, title: "Departure from Osaka / Tokyo", desc: "Breakfast and private airport transfer for your flight home." }
     ]
   },
   {
@@ -756,6 +815,7 @@ function MainContent() {
         pkg.id.includes("bali") ||
         pkg.id.includes("vietnam") ||
         pkg.id.includes("europe") ||
+        pkg.id.includes("japan") ||
         pkg.id.includes("malaysia") ||
         pkg.category.toLowerCase().includes("international") ||
         Boolean(pkg.detailsUrl);
@@ -769,6 +829,8 @@ function MainContent() {
         matchesTab = !isIntl;
       } else if (activeTab === "singapore") {
         matchesTab = pkg.id.includes("singapore") || pkg.title.toLowerCase().includes("singapore");
+      } else if (activeTab === "japan") {
+        matchesTab = pkg.id.includes("japan") || pkg.title.toLowerCase().includes("japan");
       } else if (activeTab === "bali") {
         matchesTab = pkg.id.includes("bali") || pkg.title.toLowerCase().includes("bali");
       } else if (activeTab === "thailand") {
@@ -840,71 +902,17 @@ function MainContent() {
         />
       </div>
 
-      {/* Hero & Video Background Container */}
-      <div className="relative -mt-20 sm:-mt-24 pt-20 sm:pt-24 min-h-[85vh] sm:min-h-[90vh] flex flex-col justify-between bg-slate-950 border-b border-slate-200">
-        {/* Full-width Video/Hero Background */}
-        <div className="absolute inset-0 z-0 overflow-hidden bg-slate-950">
-          {/* Crisp High-Res Hero Image for Mobile Devices */}
-          <img
-            src={sfmHero}
-            alt="SFM Travels Hero"
-            className="w-full h-full object-cover object-center opacity-50 filter brightness-105 contrast-105 block md:hidden pointer-events-none"
-          />
-
-          {/* Smooth Video Background for Desktop/Tablet */}
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster={sfmHero}
-            className="w-full h-full object-cover opacity-60 filter brightness-110 contrast-105 saturate-110 hidden md:block pointer-events-none"
-          >
-            <source src="/assets/india.mp4" type="video/mp4" />
-          </video>
-          {/* Subtle overlay gradients for high readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/40 to-slate-950/90 pointer-events-none" />
-        </div>
-
-        {/* Hero Central Text & Search box */}
-        <section className="relative z-10 py-12 sm:py-16 px-4 max-w-5xl mx-auto text-center space-y-8 my-auto">
-          <div className="inline-flex items-center gap-2.5 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-full uppercase tracking-widest shadow-xl backdrop-blur-md float-3d">
-            <Plane className="w-4 h-4 text-amber-400 -rotate-12 animate-pulse" />
-            <span>We Plan - You Travel - Memories Follow</span>
-            <Globe className="w-4 h-4 text-amber-400 animate-spin-slow" />
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-tight drop-shadow-lg">
-            Travel Professionals <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 bg-clip-text text-transparent">
-              Office In Delhi And Dubai
-            </span>
-          </h1>
-
-          <p className="text-slate-200 text-base sm:text-xl max-w-3xl mx-auto font-bold leading-relaxed drop-shadow-md">
-            We Understand the true value of your vacation and make sure it goes above your expectations!!
-          </p>
-
-          <div className="relative z-30 translate-y-10 sm:translate-y-16 -mb-12 sm:-mb-20">
-            <SearchBox
-              activeTab={activeTab}
-              onTabChange={(tab) => {
-                startTransition(() => setActiveTab(tab));
-                setSearchQuery("");
-                const el = document.getElementById("packages");
-                if (el) {
-                  el.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
-              onSearchChange={(q) => setSearchQuery(q)}
-              onGetQuote={() => scrollToEnquiry("Customized Destination Plan")}
-            />
-          </div>
-        </section>
-      </div>
+      {/* DeepJourneys-Inspired Hero + Singapore Cruise / Japan / Europe Spotlight */}
+      <DeepJourneysHero
+        onSelectCategory={(tab) => {
+          startTransition(() => setActiveTab(tab));
+          setSearchQuery("");
+        }}
+        onPlanTripClick={(title) => scrollToEnquiry(title || "Custom Tour Plan")}
+      />
 
       {/* Luxury Stats Section (Matching Midnight Slate & Golden Amber Palette) */}
-      <section className="relative bg-gradient-to-b from-slate-950 via-[#070e1d] to-slate-950 text-white pt-24 sm:pt-36 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-slate-800/80">
+      <section className="relative bg-gradient-to-b from-slate-950 via-[#070e1d] to-slate-950 text-white py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-slate-800/80">
         {/* Subtle Ambient Background Image with Dark Slate & Amber Radiance */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img
@@ -1063,7 +1071,7 @@ function MainContent() {
       </section>
 
       {/* Packages Section */}
-      <section id="packages" className="py-24 px-4 max-w-7xl mx-auto space-y-16">
+      <section id="packages" className="py-24 px-4 max-w-7xl mx-auto space-y-12">
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-700 text-xs font-extrabold uppercase tracking-widest shadow-sm">
             <Award className="w-3.5 h-3.5" /> Tailormade Packages
@@ -1075,6 +1083,16 @@ function MainContent() {
             ALL-INCLUSIVE ITINERARIES WITH LUXURY STAYS, PRIVATE AIR-CONDITIONED VEHICLES, DRIVER-CUM-GUIDES, AND 24/7 ON-GROUND ASSISTANCE.
           </p>
         </div>
+
+        <SearchBox
+          activeTab={activeTab}
+          onTabChange={(tab) => {
+            startTransition(() => setActiveTab(tab));
+            setSearchQuery("");
+          }}
+          onSearchChange={(q) => setSearchQuery(q)}
+          onGetQuote={() => scrollToEnquiry("Customized Destination Plan")}
+        />
 
         {filteredPackages.length === 0 ? (
           <div className="bg-slate-50 border border-slate-200 p-12 rounded-3xl text-center space-y-4 max-w-md mx-auto shadow-sm">

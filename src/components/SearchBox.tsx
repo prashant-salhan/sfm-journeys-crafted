@@ -43,11 +43,12 @@ export function SearchBox({
       <div className="flex flex-wrap gap-1.5 sm:gap-2 justify-center border-b border-white/10 pb-3 sm:pb-4">
         {[
           { id: "all", label: "All Packages" },
-          { id: "singapore", label: "Singapore" },
+          { id: "singapore", label: "Singapore + Cruise" },
+          { id: "japan", label: "Japan" },
+          { id: "europe", label: "Europe and Swiss" },
           { id: "bali", label: "Bali" },
           { id: "thailand", label: "Thailand" },
           { id: "vietnam", label: "Vietnam" },
-          { id: "europe", label: "Europe and Swiss" },
           { id: "malaysia", label: "Malaysia" },
           { id: "international", label: "All International" },
           { id: "domestic", label: "Domestic Tours" },
