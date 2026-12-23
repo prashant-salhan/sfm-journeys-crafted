@@ -453,8 +453,18 @@ function PackagesCarousel({
     }
   };
 
+  const openPackageItinerary = (pkg: IndiaPackage) => {
+    if (pkg.detailsUrl) {
+      window.history.pushState({}, "", pkg.detailsUrl);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      setSelectedPackage(pkg);
+    }
+  };
+
   return (
-    <div className="relative group/carousel px-2 sm:px-4">
+    <div className="relative group/carousel px-4 sm:px-8 xl:px-4">
       {/* Left Manual Arrow Button */}
       {packages.length > 1 && (
         <button
@@ -462,7 +472,7 @@ function PackagesCarousel({
           type="button"
           aria-label="Scroll left"
           disabled={!canScrollLeft}
-          className={`absolute -left-2 sm:-left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-400 flex items-center justify-center shadow-2xl transition-all duration-300 cursor-pointer ${
+          className={`absolute left-0 sm:left-1 xl:-left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-400 flex items-center justify-center shadow-2xl transition-all duration-300 cursor-pointer ${
             canScrollLeft
               ? "opacity-90 hover:opacity-100 hover:bg-amber-500 hover:text-slate-950 hover:scale-110 active:scale-95 shadow-amber-500/20"
               : "opacity-30 cursor-not-allowed border-slate-800 text-slate-600 bg-slate-900/50"
@@ -479,7 +489,7 @@ function PackagesCarousel({
           type="button"
           aria-label="Scroll right"
           disabled={!canScrollRight}
-          className={`absolute -right-2 sm:-right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-400 flex items-center justify-center shadow-2xl transition-all duration-300 cursor-pointer ${
+          className={`absolute right-0 sm:right-1 xl:-right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-400 flex items-center justify-center shadow-2xl transition-all duration-300 cursor-pointer ${
             canScrollRight
               ? "opacity-90 hover:opacity-100 hover:bg-amber-500 hover:text-slate-950 hover:scale-110 active:scale-95 shadow-amber-500/20"
               : "opacity-30 cursor-not-allowed border-slate-800 text-slate-600 bg-slate-900/50"
@@ -502,16 +512,22 @@ function PackagesCarousel({
             <div
               key={pkg.id}
               id={`package-card-${pkg.id}`}
-              className={`w-[85vw] max-w-[360px] min-w-[270px] shrink-0 bg-white rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col group shadow-xl snap-start transition-all duration-500 relative ${
+              role="link"
+              tabIndex={0}
+              onClick={() => openPackageItinerary(pkg)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openPackageItinerary(pkg);
+                }
+              }}
+              className={`w-[82vw] sm:w-[340px] max-w-[360px] min-w-[260px] shrink-0 bg-white rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col group shadow-xl snap-start transition-all duration-500 relative cursor-pointer ${
                 isHighlighted
                   ? "border-2 border-amber-500 ring-4 ring-amber-400/80 ring-offset-2 scale-[1.03] shadow-2xl shadow-amber-500/40 z-20"
                   : "border border-slate-200/90 hover:border-amber-400 shadow-slate-200/60 hover-card-3d"
               }`}
             >
-              <div
-                className="relative h-60 overflow-hidden cursor-pointer"
-                onClick={() => setSelectedPackage(pkg)}
-              >
+              <div className="relative h-60 overflow-hidden">
                 <img
                   src={pkg.image}
                   alt={pkg.title}
@@ -573,16 +589,25 @@ function PackagesCarousel({
 
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => setSelectedPackage(pkg)}
-                    className="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer"
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      scrollToEnquiry(pkg.title);
+                    }}
+                    className="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer border-none"
                   >
-                    Itinerary
+                    Book
                   </button>
                   <button
-                    onClick={() => scrollToEnquiry(pkg.title)}
-                    className="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black px-4 py-2.5 rounded-xl transition-all flex items-center gap-1 cursor-pointer shadow-md shadow-amber-500/20 hover:scale-105"
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openPackageItinerary(pkg);
+                    }}
+                    className="bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-black px-4 py-2.5 rounded-xl transition-all flex items-center gap-1 cursor-pointer shadow-md shadow-amber-500/30 ring-1 ring-amber-400/60 group-hover:scale-105 border-none"
                   >
-                    Book <ArrowRight className="w-3.5 h-3.5" />
+                    <span>Itinerary</span>
+                    <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
                   </button>
                 </div>
               </div>
@@ -883,7 +908,7 @@ function MainContent() {
   }, [activeTab, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 font-sans antialiased selection:bg-amber-500 selection:text-slate-950 relative">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-white text-slate-900 font-sans antialiased selection:bg-amber-500 selection:text-slate-950 relative">
       {/* Top Navbar Sticky across full page */}
       <div className="sticky top-0 z-50 w-full pointer-events-auto">
         <Navbar

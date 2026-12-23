@@ -145,7 +145,7 @@ export const FloatingEventsWidget = memo(function FloatingEventsWidget() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Upcoming Events notification"
-        className={`fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-[9990] h-12 flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4 rounded-full border shadow-2xl transition-all duration-300 cursor-pointer group hover:scale-105 active:scale-95 leading-none ${
+        className={`fixed bottom-4 left-3 sm:bottom-6 sm:left-6 z-[9990] h-11 sm:h-12 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 rounded-full border shadow-2xl transition-all duration-300 cursor-pointer group hover:scale-105 active:scale-95 leading-none max-w-[calc(100vw-5.5rem)] ${
           isOpen
             ? "bg-amber-500 text-slate-950 border-amber-300 shadow-amber-500/30"
             : "bg-slate-950/95 hover:bg-slate-900 text-white border-amber-500/50 shadow-slate-950/70 hover:border-amber-400 hover:shadow-amber-500/25"
@@ -189,7 +189,7 @@ export const FloatingEventsWidget = memo(function FloatingEventsWidget() {
 
         {/* Badge */}
         <span
-          className={`text-[9px] sm:text-[10px] font-extrabold uppercase px-1.5 sm:px-2 py-0.5 rounded-full tracking-wider shrink-0 leading-none ${
+          className={`hidden sm:inline-flex text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full tracking-wider shrink-0 leading-none ${
             isOpen
               ? "bg-slate-950 text-amber-400"
               : "bg-amber-500 text-slate-950 animate-pulse"

@@ -373,7 +373,7 @@ export function AuthExperienceCard({ isModal = true, initialTab }: AuthExperienc
   const cardContent = (
     <div
       className={`relative w-full mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch bg-white border border-slate-200/90 rounded-3xl shadow-[0_30px_80px_-15px_rgba(15,23,42,0.34)] overflow-hidden font-outfit animate-auth-card-entrance ${
-        isModal ? "max-w-[1020px] max-h-[92vh] overflow-y-auto" : "max-w-6xl"
+        isModal ? "max-w-[1020px] max-h-[92dvh] overflow-y-auto" : "max-w-6xl"
       }`}
     >
       {/* Close Button (Modal only) */}

@@ -350,7 +350,7 @@ export const TestimonialsSection = memo(function TestimonialsSection() {
           <button
             onClick={handlePrev}
             aria-label="Previous review"
-            className="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-white text-slate-800 shadow-xl border border-slate-200/80 hover:border-amber-400 flex items-center justify-center transition-all hover:scale-110 active:scale-95 focus:outline-none"
+            className="absolute left-1 sm:-left-4 xl:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-slate-800 shadow-xl border border-slate-200/80 hover:border-amber-400 flex items-center justify-center transition-all hover:scale-110 active:scale-95 focus:outline-none"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -358,7 +358,7 @@ export const TestimonialsSection = memo(function TestimonialsSection() {
           <button
             onClick={handleNext}
             aria-label="Next review"
-            className="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-white text-slate-800 shadow-xl border border-slate-200/80 hover:border-amber-400 flex items-center justify-center transition-all hover:scale-110 active:scale-95 focus:outline-none"
+            className="absolute right-1 sm:-right-4 xl:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-slate-800 shadow-xl border border-slate-200/80 hover:border-amber-400 flex items-center justify-center transition-all hover:scale-110 active:scale-95 focus:outline-none"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -371,7 +371,7 @@ export const TestimonialsSection = memo(function TestimonialsSection() {
             {reviews.map((rev, idx) => (
               <div
                 key={idx}
-                className={`min-w-[85vw] sm:min-w-[340px] md:min-w-[370px] lg:min-w-[390px] max-w-[400px] shrink-0 snap-center bg-white border rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-lg shadow-slate-200/50 relative group transition-all duration-300 ${
+                className={`min-w-[82vw] sm:min-w-[340px] md:min-w-[370px] lg:min-w-[390px] max-w-[400px] shrink-0 snap-center bg-white border rounded-3xl p-5 sm:p-7 flex flex-col justify-between shadow-lg shadow-slate-200/50 relative group transition-all duration-300 ${
                   activeIndex === idx
                     ? "border-amber-400 ring-2 ring-amber-400/20 scale-[1.01]"
                     : "border-slate-200 hover:border-amber-300 hover:shadow-xl"

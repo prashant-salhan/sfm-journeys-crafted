@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Calendar,
   Check,
-  ChevronDown,
   Compass,
   Home,
   MapPin,
@@ -146,16 +145,16 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
       {/* =================================================================== */}
       {/* TOP DRIBBBLE-INSPIRED HERO STAGE IN SFM NAVY, CREAM & AMBER PALETTE */}
       {/* =================================================================== */}
-      <section className="relative -mt-20 sm:-mt-24 pt-24 sm:pt-28 pb-10 sm:pb-14 px-3 sm:px-6 lg:px-10 bg-gradient-to-br from-[#fef9ec] via-[#fffdf8] to-[#faefd4] overflow-hidden">
+      <section className="relative -mt-20 sm:-mt-24 pt-24 sm:pt-28 pb-8 sm:pb-14 px-3 sm:px-6 lg:px-10 bg-gradient-to-br from-[#fef9ec] via-[#fffdf8] to-[#faefd4] overflow-hidden">
         {/* Soft Ambient Golden-Cream Highlights matching Navbar */}
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-amber-300/25 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[28rem] h-[28rem] bg-amber-200/35 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-amber-300/25 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-72 sm:w-[28rem] h-72 sm:h-[28rem] bg-amber-200/35 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 max-w-[1360px] mx-auto rounded-[20px] sm:rounded-[26px] overflow-hidden shadow-[0_32px_85px_-20px_rgba(15,23,42,0.45)] bg-gradient-to-br from-[#070d1f] via-[#0b132b] to-[#231204] border border-amber-400/25 min-h-[590px] lg:min-h-[650px] flex flex-col justify-between">
+        <div className="relative z-10 max-w-[1360px] mx-auto rounded-[20px] sm:rounded-[26px] overflow-hidden shadow-[0_32px_85px_-20px_rgba(15,23,42,0.45)] bg-gradient-to-br from-[#070d1f] via-[#0b132b] to-[#231204] border border-amber-400/25 lg:min-h-[650px] flex flex-col justify-between">
           {/* --------------------------------------------------------------- */}
           {/* RIGHT PANEL SCENIC PHOTOGRAPHY (Crossfades with Selected Package)*/}
           {/* --------------------------------------------------------------- */}
-          <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%] h-64 sm:h-72 lg:h-auto overflow-hidden">
+          <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%] h-56 sm:h-72 lg:h-auto overflow-hidden">
             {SIGNATURE_PACKAGES.map((pkg, idx) => (
               <img
                 key={pkg.id}
@@ -173,22 +172,22 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
             <div className="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#0b132b]/50 to-transparent pointer-events-none" />
 
             {/* Active Spotlight Pill inside Right Hero Scene */}
-            <div className="absolute top-4 right-4 sm:top-20 sm:right-8 z-20 flex flex-col items-end gap-2">
+            <div className="absolute top-3 right-3 sm:top-6 lg:top-20 sm:right-8 z-20 flex flex-col items-end gap-2 max-w-[calc(100%-1.5rem)]">
               <button
                 type="button"
                 onClick={() => navigateTo(activePkg.detailsUrl)}
-                className="group bg-white/95 hover:bg-white backdrop-blur-md text-slate-900 px-3.5 py-2 rounded-xl shadow-lg border border-amber-200/80 flex items-center gap-2.5 text-left transition-all cursor-pointer"
+                className="group bg-white/95 hover:bg-white backdrop-blur-md text-slate-900 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl shadow-lg border border-amber-200/80 flex items-center gap-2 sm:gap-2.5 text-left transition-all cursor-pointer max-w-full"
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0" />
-                <div>
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0" />
+                <div className="min-w-0">
+                  <span className="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-amber-700 truncate">
                     Spotlight · {activePkg.duration}
                   </span>
-                  <span className="block text-xs sm:text-sm font-extrabold text-slate-900 group-hover:text-amber-700">
+                  <span className="block text-[11px] sm:text-sm font-extrabold text-slate-900 group-hover:text-amber-700 truncate">
                     {activePkg.shortTitle} · {formatPrice(activePkg.priceInr)}
                   </span>
                 </div>
-                <ArrowRight className="w-4 h-4 text-amber-600 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-600 group-hover:translate-x-0.5 transition-transform shrink-0" />
               </button>
             </div>
           </div>
@@ -327,9 +326,9 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
           {/* --------------------------------------------------------------- */}
           {/* LEFT NAVY PANEL: EYEBROW, HEADLINE & POPULAR JOURNEYS 3-CARDS   */}
           {/* --------------------------------------------------------------- */}
-          <div className="relative z-20 lg:w-[54%] px-5 sm:px-10 lg:px-12 pt-8 pb-4 space-y-6">
-            <div className="space-y-3">
-              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-amber-400">
+          <div className="relative z-20 lg:w-[54%] px-4 sm:px-8 lg:px-12 pt-5 sm:pt-8 pb-2 sm:pb-4 space-y-5 sm:space-y-6">
+            <div className="space-y-2.5 sm:space-y-3">
+              <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-amber-400">
                 SINGAPORE CRUISE · JAPAN · EUROPE
               </p>
               <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-white leading-[1.1] tracking-[-0.02em] max-w-lg">
@@ -340,7 +339,7 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
             </div>
 
             {/* Popular Journeys Mini-Carousel Header + Golden Amber Arrow */}
-            <div className="pt-2 max-w-[540px]">
+            <div className="pt-1 sm:pt-2 w-full lg:max-w-[540px]">
               <div className="flex items-center justify-between mb-3.5 pr-1">
                 <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.08em] text-white">
                   Popular Journeys
@@ -362,18 +361,23 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
                   return (
                     <div
                       key={pkg.id}
+                      role="link"
+                      tabIndex={0}
                       onMouseEnter={() => {
                         setActiveIndex(idx);
                         setCheckInDate(pkg.departureHint);
                       }}
-                      onClick={() => {
-                        setActiveIndex(idx);
-                        setCheckInDate(pkg.departureHint);
+                      onClick={() => navigateTo(pkg.detailsUrl)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          navigateTo(pkg.detailsUrl);
+                        }
                       }}
                       className={`group bg-white rounded-[11px] p-1.5 pb-2.5 shadow-[0_14px_32px_rgba(2,6,23,0.38)] transition-all duration-300 cursor-pointer flex flex-col justify-between ${
                         isActive
                           ? "ring-2 ring-amber-400 -translate-y-1 shadow-[0_18px_38px_rgba(245,158,11,0.35)]"
-                          : "hover:-translate-y-1 opacity-95 hover:opacity-100"
+                          : "hover:-translate-y-1 hover:ring-2 hover:ring-amber-300/80 opacity-95 hover:opacity-100"
                       }`}
                     >
                       <div className="relative h-24 sm:h-[92px] w-full rounded-[8px] overflow-hidden mb-2">
@@ -401,7 +405,7 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
                           </span>
                         </div>
 
-                        <div className="pt-1 mt-1 border-t border-slate-100 flex items-center justify-between">
+                        <div className="pt-1.5 mt-1 border-t border-slate-100 flex items-center justify-between gap-1">
                           <span className="text-[11px] font-black text-slate-900">
                             {formatPrice(pkg.priceInr)}
                           </span>
@@ -411,9 +415,10 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
                               e.stopPropagation();
                               navigateTo(pkg.detailsUrl);
                             }}
-                            className="text-[10px] font-bold text-amber-600 hover:underline bg-transparent border-none p-0 cursor-pointer flex items-center gap-0.5"
+                            className="bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-[10px] px-2.5 py-1 rounded-lg shadow-sm shadow-amber-500/30 ring-1 ring-amber-400/60 group-hover:scale-105 transition-all cursor-pointer border-none flex items-center gap-0.5 shrink-0"
                           >
-                            Itinerary <ArrowRight className="w-2.5 h-2.5" />
+                            <span>Itinerary</span>
+                            <ArrowRight className="w-2.5 h-2.5 stroke-[2.5]" />
                           </button>
                         </div>
                       </div>
@@ -430,9 +435,9 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
           <div className="relative z-30 px-4 sm:px-8 lg:px-12 pb-6 sm:pb-8 pt-4">
             <div className="bg-slate-950/35 backdrop-blur-md border border-amber-300/35 rounded-[14px] p-2.5 sm:p-3 shadow-[0_22px_50px_rgba(2,6,23,0.48)] flex flex-col lg:flex-row items-stretch gap-2.5">
               {/* White 4-Segment Input Strip */}
-              <div className="flex-1 bg-white rounded-[10px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.55fr_0.85fr_0.9fr_0.9fr] divide-y sm:divide-y-0 sm:divide-x divide-slate-200 overflow-hidden">
+              <div className="flex-1 bg-white rounded-[10px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.55fr_0.85fr_0.9fr_0.9fr] overflow-hidden">
                 {/* Segment 1: Featured Journey Selector */}
-                <label className="px-4 py-2.5 flex items-center gap-3 cursor-pointer hover:bg-slate-50/80 transition-colors">
+                <label className="px-4 py-2.5 flex items-center gap-3 cursor-pointer hover:bg-slate-50/80 transition-colors border-b border-slate-200 sm:border-r lg:border-b-0">
                   <Home className="w-4 h-4 text-slate-500 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <span className="block text-[10px] font-medium text-slate-500 leading-tight">
@@ -448,8 +453,7 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
                           if (chosen) setCheckInDate(chosen.departureHint);
                         }}
                         aria-label="Select signature package"
-                        style={{ WebkitAppearance: "none", MozAppearance: "none", appearance: "none" }}
-                        className="w-full appearance-none bg-transparent bg-none text-xs sm:text-[13px] font-bold text-slate-900 pr-6 focus:outline-none cursor-pointer truncate"
+                        className="w-full bg-transparent text-xs sm:text-[13px] font-bold text-slate-900 pr-2 focus:outline-none cursor-pointer truncate"
                       >
                         {SIGNATURE_PACKAGES.map((pkg, idx) => (
                           <option key={pkg.id} value={idx}>
@@ -457,13 +461,12 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
                           </option>
                         ))}
                       </select>
-                      <ChevronDown className="w-3.5 h-3.5 text-slate-400 pointer-events-none shrink-0 absolute right-0" />
                     </div>
                   </div>
                 </label>
 
                 {/* Segment 2: Preferred Departure */}
-                <label className="px-4 py-2.5 flex items-center gap-3 cursor-pointer hover:bg-slate-50/80 transition-colors">
+                <label className="px-4 py-2.5 flex items-center gap-3 cursor-pointer hover:bg-slate-50/80 transition-colors border-b border-slate-200 lg:border-b-0 lg:border-r">
                   <Calendar className="w-4 h-4 text-slate-500 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <span className="block text-[10px] font-medium text-slate-500 leading-tight">
@@ -479,7 +482,7 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
                 </label>
 
                 {/* Segment 3: Duration & Flights */}
-                <div className="px-4 py-2.5 flex items-center gap-3">
+                <div className="px-4 py-2.5 flex items-center gap-3 border-b border-slate-200 sm:border-b-0 sm:border-r">
                   <Plane className="w-4 h-4 text-slate-500 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <span className="block text-[10px] font-medium text-slate-500 leading-tight">
@@ -503,15 +506,13 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
                         value={guests}
                         onChange={(e) => setGuests(e.target.value)}
                         aria-label="Select travelers count"
-                        style={{ WebkitAppearance: "none", MozAppearance: "none", appearance: "none" }}
-                        className="w-full appearance-none bg-transparent bg-none text-xs sm:text-[13px] font-bold text-slate-900 pr-6 focus:outline-none cursor-pointer truncate"
+                        className="w-full bg-transparent text-xs sm:text-[13px] font-bold text-slate-900 pr-2 focus:outline-none cursor-pointer truncate"
                       >
                         <option value="2 adults">2 adults (Couple)</option>
                         <option value="3 adults">3 adults</option>
                         <option value="4 adults">4 adults (Family)</option>
                         <option value="6+ group">6+ Custom Group</option>
                       </select>
-                      <ChevronDown className="w-3.5 h-3.5 text-slate-400 pointer-events-none shrink-0 absolute right-0" />
                     </div>
                   </div>
                 </label>
@@ -572,8 +573,17 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
               return (
                 <div
                   key={pkg.id}
+                  role="link"
+                  tabIndex={0}
                   onMouseEnter={() => setActiveIndex(idx)}
-                  className={`bg-white rounded-3xl overflow-hidden border transition-all duration-300 flex flex-col justify-between group ${
+                  onClick={() => navigateTo(pkg.detailsUrl)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      navigateTo(pkg.detailsUrl);
+                    }
+                  }}
+                  className={`bg-white rounded-3xl overflow-hidden border transition-all duration-300 flex flex-col justify-between group cursor-pointer ${
                     isSpotlightSelected
                       ? "border-amber-400/80 shadow-[0_24px_55px_-15px_rgba(245,158,11,0.22)] -translate-y-1"
                       : "border-slate-200 shadow-lg shadow-slate-200/50 hover:-translate-y-1 hover:shadow-xl hover:border-amber-300"
@@ -641,18 +651,24 @@ export function DeepJourneysHero({ onSelectCategory, onPlanTripClick }: DeepJour
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => onPlanTripClick(pkg.title)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onPlanTripClick(pkg.title);
+                        }}
                         className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors cursor-pointer border-none"
                       >
                         Get Quote
                       </button>
                       <button
                         type="button"
-                        onClick={() => navigateTo(pkg.detailsUrl)}
-                        className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black flex items-center gap-1.5 shadow-md shadow-amber-500/25 transition-all cursor-pointer border-none"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigateTo(pkg.detailsUrl);
+                        }}
+                        className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-black flex items-center gap-1.5 shadow-lg shadow-amber-500/30 ring-1 ring-amber-300 group-hover:scale-[1.03] transition-all cursor-pointer border-none"
                       >
                         <span>View Itinerary</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
                       </button>
                     </div>
                   </div>
